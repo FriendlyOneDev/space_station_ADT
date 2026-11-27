@@ -1,0 +1,349 @@
+
+- type: markingsGroup
+  parent: Undergarments
+  id: ADTMakeupOnly
+
+# Clown
+- type: marking
+  id: ADTMakeupClown
+  bodyPart: Head
+  groupWhitelist: [ ADTMakeupOnly ]
+  canBeDisplaced: false
+  sprites:
+  - sprite: ADT/Objects/Fun/FaceMakeup/Clown.rsi
+    state: face
+
+- type: marking
+  id: ADTMakeupClownReptilian
+  bodyPart: Head
+  groupWhitelist: [ ADTMakeupOnly ]
+  canBeDisplaced: false
+  sprites:
+  - sprite: ADT/Objects/Fun/FaceMakeup/Clown.rsi
+    state: face-reptilian
+
+- type: marking
+  id: ADTMakeupClownVox
+  bodyPart: Head
+  groupWhitelist: [ ADTMakeupOnly ]
+  canBeDisplaced: false
+  sprites:
+  - sprite: ADT/Objects/Fun/FaceMakeup/Clown.rsi
+    state: face-vox
+
+- type: marking
+  id: ADTMakeupClownVulpkanin
+  bodyPart: Head
+  groupWhitelist: [ ADTMakeupOnly ]
+  canBeDisplaced: false
+  sprites:
+  - sprite: ADT/Objects/Fun/FaceMakeup/Clown.rsi
+    state: face-vulpkanin
+
+# BlushingClown
+- type: marking
+  id: ADTMakeupBlushingClown
+  bodyPart: Head
+  groupWhitelist: [ ADTMakeupOnly ]
+  canBeDisplaced: false
+  sprites:
+  - sprite: ADT/Objects/Fun/FaceMakeup/BlushingClown.rsi
+    state: face
+
+- type: marking
+  id: ADTMakeupBlushingClownReptilian
+  bodyPart: Head
+  groupWhitelist: [ ADTMakeupOnly ]
+  canBeDisplaced: false
+  sprites:
+  - sprite: ADT/Objects/Fun/FaceMakeup/BlushingClown.rsi
+    state: face-reptilian
+
+- type: marking
+  id: ADTMakeupBlushingClownVox
+  bodyPart: Head
+  groupWhitelist: [ ADTMakeupOnly ]
+  canBeDisplaced: false
+  sprites:
+  - sprite: ADT/Objects/Fun/FaceMakeup/BlushingClown.rsi
+    state: face-vox
+
+- type: marking
+  id: ADTMakeupBlushingClownVulpkanin
+  bodyPart: Head
+  groupWhitelist: [ ADTMakeupOnly ]
+  canBeDisplaced: false
+  sprites:
+  - sprite: ADT/Objects/Fun/FaceMakeup/BlushingClown.rsi
+    state: face-vulpkanin
+
+# BananaClown
+- type: marking
+  id: ADTMakeupBananaClown
+  bodyPart: Head
+  groupWhitelist: [ ADTMakeupOnly ]
+  canBeDisplaced: false
+  sprites:
+  - sprite: ADT/Objects/Fun/FaceMakeup/BananaClown.rsi
+    state: face
+
+- type: marking
+  id: ADTMakeupBananaClownReptilian
+  bodyPart: Head
+  groupWhitelist: [ ADTMakeupOnly ]
+  canBeDisplaced: false
+  sprites:
+  - sprite: ADT/Objects/Fun/FaceMakeup/BananaClown.rsi
+    state: face-reptilian
+
+- type: marking
+  id: ADTMakeupBananaClownVox
+  bodyPart: Head
+  groupWhitelist: [ ADTMakeupOnly ]
+  canBeDisplaced: false
+  sprites:
+  - sprite: ADT/Objects/Fun/FaceMakeup/BananaClown.rsi
+    state: face-vox
+
+# SecurityClown
+- type: marking
+  id: ADTMakeupSecurityClown
+  bodyPart: Head
+  groupWhitelist: [ ADTMakeupOnly ]
+  canBeDisplaced: false
+  sprites:
+  - sprite: ADT/Objects/Fun/FaceMakeup/SecurityClown.rsi
+    state: face
+
+- type: marking
+  id: ADTMakeupSecurityClownReptilian
+  bodyPart: Head
+  groupWhitelist: [ ADTMakeupOnly ]
+  canBeDisplaced: false
+  sprites:
+  - sprite: ADT/Objects/Fun/FaceMakeup/SecurityClown.rsi
+    state: face-reptilian
+
+- type: marking
+  id: ADTMakeupSecurityClownVox
+  bodyPart: Head
+  groupWhitelist: [ ADTMakeupOnly ]
+  canBeDisplaced: false
+  sprites:
+  - sprite: ADT/Objects/Fun/FaceMakeup/SecurityClown.rsi
+    state: face-vox
+
+# AbyssClown
+- type: marking
+  id: ADTMakeupAbyssClown
+  bodyPart: Head
+  groupWhitelist: [ ADTMakeupOnly ]
+  canBeDisplaced: false
+  sprites:
+  - sprite: ADT/Objects/Fun/FaceMakeup/AbyssClown.rsi
+    state: face
+
+# BallisticClown
+- type: marking
+  id: ADTMakeupBallisticClown
+  bodyPart: Head
+  groupWhitelist: [ ADTMakeupOnly ]
+  canBeDisplaced: false
+  sprites:
+  - sprite: ADT/Objects/Fun/FaceMakeup/BallisticClown.rsi
+    state: face
+
+# Cluwne
+- type: marking
+  id: ADTMakeupCluwne
+  bodyPart: Head
+  groupWhitelist: [ ADTMakeupOnly ]
+  canBeDisplaced: false
+  sprites:
+  - sprite: ADT/Objects/Fun/FaceMakeup/Cluwne.rsi
+    state: face
+
+- type: marking
+  id: ADTMakeupCluwneReptilian
+  bodyPart: Head
+  groupWhitelist: [ ADTMakeupOnly ]
+  canBeDisplaced: false
+  sprites:
+  - sprite: ADT/Objects/Fun/FaceMakeup/Cluwne.rsi
+    state: face-reptilian
+
+- type: marking
+  id: ADTMakeupCluwneVox
+  bodyPart: Head
+  groupWhitelist: [ ADTMakeupOnly ]
+  canBeDisplaced: false
+  sprites:
+  - sprite: ADT/Objects/Fun/FaceMakeup/Cluwne.rsi
+    state: face-vox
+
+- type: marking
+  id: ADTMakeupCluwneVulpkanin
+  bodyPart: Head
+  groupWhitelist: [ ADTMakeupOnly ]
+  canBeDisplaced: false
+  sprites:
+  - sprite: ADT/Objects/Fun/FaceMakeup/Cluwne.rsi
+    state: face-vulpkanin
+
+# Mime
+- type: marking
+  id: ADTMakeupMime
+  bodyPart: Head
+  groupWhitelist: [ ADTMakeupOnly ]
+  canBeDisplaced: false
+  sprites:
+  - sprite: Clothing/Mask/mime.rsi
+    state: equipped-MASK
+
+- type: marking
+  id: ADTMakeupMimeReptilian
+  bodyPart: Head
+  groupWhitelist: [ ADTMakeupOnly ]
+  canBeDisplaced: false
+  sprites:
+  - sprite: Clothing/Mask/mime.rsi
+    state: equipped-MASK-reptilian
+
+- type: marking
+  id: ADTMakeupMimeVox
+  bodyPart: Head
+  groupWhitelist: [ ADTMakeupOnly ]
+  canBeDisplaced: false
+  sprites:
+  - sprite: Clothing/Mask/mime.rsi
+    state: equipped-MASK-vox
+
+- type: marking
+  id: ADTMakeupMimeVulpkanin
+  bodyPart: Head
+  groupWhitelist: [ ADTMakeupOnly ]
+  canBeDisplaced: false
+  sprites:
+  - sprite: Clothing/Mask/mime.rsi
+    state: equipped-MASK-vulpkanin
+
+# BlushingMime
+- type: marking
+  id: ADTMakeupBlushingMime
+  bodyPart: Head
+  groupWhitelist: [ ADTMakeupOnly ]
+  canBeDisplaced: false
+  sprites:
+  - sprite: Clothing/Mask/blushingmime.rsi
+    state: equipped-MASK
+
+- type: marking
+  id: ADTMakeupBlushingMimeReptilian
+  bodyPart: Head
+  groupWhitelist: [ ADTMakeupOnly ]
+  canBeDisplaced: false
+  sprites:
+  - sprite: Clothing/Mask/blushingmime.rsi
+    state: equipped-MASK-reptilian
+
+- type: marking
+  id: ADTMakeupBlushingMimeVox
+  bodyPart: Head
+  groupWhitelist: [ ADTMakeupOnly ]
+  canBeDisplaced: false
+  sprites:
+  - sprite: Clothing/Mask/blushingmime.rsi
+    state: equipped-MASK-vox
+
+- type: marking
+  id: ADTMakeupBlushingMimeVulpkanin
+  bodyPart: Head
+  groupWhitelist: [ ADTMakeupOnly ]
+  canBeDisplaced: false
+  sprites:
+  - sprite: Clothing/Mask/blushingmime.rsi
+    state: equipped-MASK-vulpkanin
+
+# SadMime
+- type: marking
+  id: ADTMakeupSadMime
+  bodyPart: Head
+  groupWhitelist: [ ADTMakeupOnly ]
+  canBeDisplaced: false
+  sprites:
+  - sprite: ADT/Clothing/Mask/sadmime.rsi
+    state: equipped-MASK
+
+- type: marking
+  id: ADTMakeupSadMimeReptilian
+  bodyPart: Head
+  groupWhitelist: [ ADTMakeupOnly ]
+  canBeDisplaced: false
+  sprites:
+  - sprite: ADT/Clothing/Mask/sadmime.rsi
+    state: equipped-MASK-reptilian
+
+- type: marking
+  id: ADTMakeupSadMimeVox
+  bodyPart: Head
+  groupWhitelist: [ ADTMakeupOnly ]
+  canBeDisplaced: false
+  sprites:
+  - sprite: ADT/Clothing/Mask/sadmime.rsi
+    state: equipped-MASK-vox
+
+# ScaredMime
+- type: marking
+  id: ADTMakeupScaredMime
+  bodyPart: Head
+  groupWhitelist: [ ADTMakeupOnly ]
+  canBeDisplaced: false
+  sprites:
+  - sprite: ADT/Clothing/Mask/scaredmime.rsi
+    state: equipped-MASK
+
+- type: marking
+  id: ADTMakeupScaredMimeReptilian
+  bodyPart: Head
+  groupWhitelist: [ ADTMakeupOnly ]
+  canBeDisplaced: false
+  sprites:
+  - sprite: ADT/Clothing/Mask/scaredmime.rsi
+    state: equipped-MASK-reptilian
+
+- type: marking
+  id: ADTMakeupScaredMimeVox
+  bodyPart: Head
+  groupWhitelist: [ ADTMakeupOnly ]
+  canBeDisplaced: false
+  sprites:
+  - sprite: ADT/Clothing/Mask/scaredmime.rsi
+    state: equipped-MASK-vox
+
+# SecurityMime
+- type: marking
+  id: ADTMakeupSecurityMime
+  bodyPart: Head
+  groupWhitelist: [ ADTMakeupOnly ]
+  canBeDisplaced: false
+  sprites:
+  - sprite: Clothing/Mask/mime_security.rsi
+    state: equipped-MASK
+
+- type: marking
+  id: ADTMakeupSecurityMimeReptilian
+  bodyPart: Head
+  groupWhitelist: [ ADTMakeupOnly ]
+  canBeDisplaced: false
+  sprites:
+  - sprite: Clothing/Mask/mime_security.rsi
+    state: equipped-MASK-reptilian
+
+- type: marking
+  id: ADTMakeupSecurityMimeVox
+  bodyPart: Head
+  groupWhitelist: [ ADTMakeupOnly ]
+  canBeDisplaced: false
+  sprites:
+  - sprite: Clothing/Mask/mime_security.rsi
+    state: equipped-MASK-vox
