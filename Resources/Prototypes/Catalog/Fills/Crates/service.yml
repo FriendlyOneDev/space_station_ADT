@@ -235,6 +235,8 @@
         - id: BoxEnvelope
         - id: BrbSign
         - id: ADTBureaucraticBelt # ADT-Tweak
+        - id: RubberStampApproved # ADT-Tweak
+        - id: RubberStampDenied # ADT-Tweak
         - id: DeskBell
 
 - type: entity
