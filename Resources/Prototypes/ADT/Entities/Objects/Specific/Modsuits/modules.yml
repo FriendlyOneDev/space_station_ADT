@@ -135,6 +135,36 @@
 
 - type: entity
   parent: ADTModsuitModBase
+  id: ADTModsuitModVacuumBoot
+  name: MOD vacuum boot module
+  description: An upgraded electromagnetic sole paired with an inertial anchor. Unlike the basic magnetic model, it holds the wearer upright in the open vacuum, where there is no hull left to cling to.
+  components:
+  - type: Sprite
+    state: magnet
+  - type: ModSuitMod
+    energyUsing: 0.2
+    complexity: 2
+    incompatibleModules:
+    - ADTModsuitModMagboot
+    - ADTModsuitModAntigrav
+    components:
+      shoes:
+      - type: ToggleClothing
+        action: ActionToggleMagboots
+        mustEquip: false
+      - type: ComponentToggler
+        components:
+        - type: NoSlip
+      - type: Magboots
+        requiresGrid: false
+      - type: ClothingSpeedModifier
+        walkModifier: 0.85
+        sprintModifier: 0.8
+      - type: ItemToggle
+        onUse: false
+
+- type: entity
+  parent: ADTModsuitModBase
   id: ADTModsuitModNightVision
   name: MOD nightvision module
   description: A heads-up display installed into the visor of the suit. Typical for both civilian and military applications, this allows the user to perceive their surroundings while in complete darkness.
