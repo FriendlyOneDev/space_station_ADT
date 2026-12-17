@@ -5,7 +5,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Shared.Clothing;
 
-[RegisterComponent, NetworkedComponent]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState] // ADT-Tweak
 [Access(typeof(SharedMagbootsSystem))]
 public sealed partial class MagbootsComponent : Component
 {
@@ -15,6 +15,6 @@ public sealed partial class MagbootsComponent : Component
     /// <summary>
     /// If true, the user must be standing on a grid or planet map to experience the weightlessness-canceling effect
     /// </summary>
-    [DataField]
+    [DataField, AutoNetworkedField] // ADT-Tweak
     public bool RequiresGrid = true;
 }
