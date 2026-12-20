@@ -1,0 +1,69 @@
+- type: marking
+  id: ADTWigClown
+  bodyPart: HeadTop
+  groupWhitelist: [ ADTMakeupOnly ]
+  canBeDisplaced: false
+  hidesLayers: [ Hair ]
+  sprites:
+  - sprite: ADT/Objects/Fun/FaceMakeup/Clown.rsi
+    state: equipped-HEAD
+
+- type: marking
+  id: ADTWigBananaClown
+  bodyPart: HeadTop
+  groupWhitelist: [ ADTMakeupOnly ]
+  canBeDisplaced: false
+  hidesLayers: [ Hair ]
+  sprites:
+  - sprite: ADT/Objects/Fun/FaceMakeup/BananaClown.rsi
+    state: equipped-HEAD
+
+- type: marking
+  id: ADTWigSecurityClown
+  bodyPart: HeadTop
+  groupWhitelist: [ ADTMakeupOnly ]
+  canBeDisplaced: false
+  hidesLayers: [ Hair ]
+  sprites:
+  - sprite: ADT/Objects/Fun/FaceMakeup/SecurityClown.rsi
+    state: equipped-HEAD
+
+- type: marking
+  id: ADTWigBlushingClown
+  bodyPart: HeadTop
+  groupWhitelist: [ ADTMakeupOnly ]
+  canBeDisplaced: false
+  hidesLayers: [ Hair ]
+  sprites:
+  - sprite: ADT/Objects/Fun/FaceMakeup/BlushingClown.rsi
+    state: equipped-HEAD
+
+- type: marking
+  id: ADTWigAbyssClown
+  bodyPart: HeadTop
+  groupWhitelist: [ ADTMakeupOnly ]
+  canBeDisplaced: false
+  hidesLayers: [ Hair ]
+  sprites:
+  - sprite: ADT/Objects/Fun/FaceMakeup/AbyssClown.rsi
+    state: equipped-HEAD
+
+- type: marking
+  id: ADTWigBallisticClown
+  bodyPart: HeadTop
+  groupWhitelist: [ ADTMakeupOnly ]
+  canBeDisplaced: false
+  hidesLayers: [ Hair ]
+  sprites:
+  - sprite: ADT/Objects/Fun/FaceMakeup/BallisticClown.rsi
+    state: equipped-HEAD
+
+- type: marking
+  id: ADTWigCluwne
+  bodyPart: HeadTop
+  groupWhitelist: [ ADTMakeupOnly ]
+  canBeDisplaced: false
+  hidesLayers: [ Hair ]
+  sprites:
+  - sprite: ADT/Objects/Fun/FaceMakeup/Cluwne.rsi
+    state: equipped-HEAD

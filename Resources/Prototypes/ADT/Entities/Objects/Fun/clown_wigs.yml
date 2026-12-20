@@ -1,0 +1,102 @@
+- type: entity
+  parent: BaseItem
+  id: ADTClownWigBase
+  abstract: true
+  name: clown wig
+  description: A colourful wig. Put it on and it stays on until someone pulls it off.
+  components:
+  - type: Item
+    size: Small
+  - type: ADTMarkingItem
+    delay: 2
+
+- type: entity
+  parent: ADTClownWigBase
+  id: ADTClownWigClown
+  name: classic clown wig
+  components:
+  - type: ADTMarkingItem
+    marking: ADTWigClown
+  - type: Sprite
+    sprite: ADT/Objects/Fun/FaceMakeup/Clown.rsi
+    state: equipped-HEAD
+  - type: Item
+    sprite: ADT/Objects/Fun/FaceMakeup/Clown.rsi
+
+- type: entity
+  parent: ADTClownWigBase
+  id: ADTClownWigBananaClown
+  name: banana clown wig
+  components:
+  - type: ADTMarkingItem
+    marking: ADTWigBananaClown
+  - type: Sprite
+    sprite: ADT/Objects/Fun/FaceMakeup/BananaClown.rsi
+    state: equipped-HEAD
+  - type: Item
+    sprite: ADT/Objects/Fun/FaceMakeup/BananaClown.rsi
+
+- type: entity
+  parent: ADTClownWigBase
+  id: ADTClownWigSecurityClown
+  name: security clown wig
+  components:
+  - type: ADTMarkingItem
+    marking: ADTWigSecurityClown
+  - type: Sprite
+    sprite: ADT/Objects/Fun/FaceMakeup/SecurityClown.rsi
+    state: equipped-HEAD
+  - type: Item
+    sprite: ADT/Objects/Fun/FaceMakeup/SecurityClown.rsi
+
+- type: entity
+  parent: ADTClownWigBase
+  id: ADTClownWigBlushingClown
+  name: blushing clown wig
+  components:
+  - type: ADTMarkingItem
+    marking: ADTWigBlushingClown
+  - type: Sprite
+    sprite: ADT/Objects/Fun/FaceMakeup/BlushingClown.rsi
+    state: equipped-HEAD
+  - type: Item
+    sprite: ADT/Objects/Fun/FaceMakeup/BlushingClown.rsi
+
+- type: entity
+  parent: ADTClownWigBase
+  id: ADTClownWigAbyssClown
+  name: abyss clown wig
+  components:
+  - type: ADTMarkingItem
+    marking: ADTWigAbyssClown
+  - type: Sprite
+    sprite: ADT/Objects/Fun/FaceMakeup/AbyssClown.rsi
+    state: equipped-HEAD
+  - type: Item
+    sprite: ADT/Objects/Fun/FaceMakeup/AbyssClown.rsi
+
+- type: entity
+  parent: ADTClownWigBase
+  id: ADTClownWigBallisticClown
+  name: ballistic clown wig
+  components:
+  - type: ADTMarkingItem
+    marking: ADTWigBallisticClown
+  - type: Sprite
+    sprite: ADT/Objects/Fun/FaceMakeup/BallisticClown.rsi
+    state: equipped-HEAD
+  - type: Item
+    sprite: ADT/Objects/Fun/FaceMakeup/BallisticClown.rsi
+
+- type: entity
+  parent: ADTClownWigBase
+  id: ADTClownWigCluwne
+  name: cluwne wig
+  components:
+  - type: ADTMarkingItem
+    marking: ADTWigCluwne
+  - type: Sprite
+    sprite: ADT/Objects/Fun/FaceMakeup/Cluwne.rsi
+    state: equipped-HEAD
+  - type: Item
+    sprite: ADT/Objects/Fun/FaceMakeup/Cluwne.rsi
