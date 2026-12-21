@@ -3,7 +3,7 @@
   bodyPart: HeadTop
   groupWhitelist: [ ADTMakeupOnly ]
   canBeDisplaced: false
-  hidesLayers: [ Hair ]
+  hidesLayers: [ Hair, HeadTop ]
   sprites:
   - sprite: ADT/Objects/Fun/FaceMakeup/Clown.rsi
     state: equipped-HEAD
@@ -13,7 +13,7 @@
   bodyPart: HeadTop
   groupWhitelist: [ ADTMakeupOnly ]
   canBeDisplaced: false
-  hidesLayers: [ Hair ]
+  hidesLayers: [ Hair, HeadTop ]
   sprites:
   - sprite: ADT/Objects/Fun/FaceMakeup/BananaClown.rsi
     state: equipped-HEAD
@@ -23,7 +23,7 @@
   bodyPart: HeadTop
   groupWhitelist: [ ADTMakeupOnly ]
   canBeDisplaced: false
-  hidesLayers: [ Hair ]
+  hidesLayers: [ Hair, HeadTop ]
   sprites:
   - sprite: ADT/Objects/Fun/FaceMakeup/SecurityClown.rsi
     state: equipped-HEAD
@@ -33,7 +33,7 @@
   bodyPart: HeadTop
   groupWhitelist: [ ADTMakeupOnly ]
   canBeDisplaced: false
-  hidesLayers: [ Hair ]
+  hidesLayers: [ Hair, HeadTop ]
   sprites:
   - sprite: ADT/Objects/Fun/FaceMakeup/BlushingClown.rsi
     state: equipped-HEAD
@@ -43,7 +43,7 @@
   bodyPart: HeadTop
   groupWhitelist: [ ADTMakeupOnly ]
   canBeDisplaced: false
-  hidesLayers: [ Hair ]
+  hidesLayers: [ Hair, HeadTop ]
   sprites:
   - sprite: ADT/Objects/Fun/FaceMakeup/AbyssClown.rsi
     state: equipped-HEAD
@@ -53,7 +53,7 @@
   bodyPart: HeadTop
   groupWhitelist: [ ADTMakeupOnly ]
   canBeDisplaced: false
-  hidesLayers: [ Hair ]
+  hidesLayers: [ Hair, HeadTop ]
   sprites:
   - sprite: ADT/Objects/Fun/FaceMakeup/BallisticClown.rsi
     state: equipped-HEAD
@@ -63,7 +63,7 @@
   bodyPart: HeadTop
   groupWhitelist: [ ADTMakeupOnly ]
   canBeDisplaced: false
-  hidesLayers: [ Hair ]
+  hidesLayers: [ Hair, HeadTop ]
   sprites:
   - sprite: ADT/Objects/Fun/FaceMakeup/Cluwne.rsi
     state: equipped-HEAD

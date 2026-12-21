@@ -1,6 +1,7 @@
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
 using Robust.Client.GameObjects;
+using Robust.Shared.Utility;
 
 namespace Content.Client.ADT.Humanoid;
 
@@ -52,6 +53,30 @@ public sealed class MarkingLayerHiderSystem : EntitySystem
         foreach (var layer in touched)
         {
             Refresh(body, comp, layer);
+
+            if (wanted.Contains(layer))
+                ShowHidingMarkings(body, applied, layer);
+        }
+    }
+
+    /// <summary>
+    /// Возвращает видимость маркингам, которые сами прячут этот слой: парик прячет антенны на своём же слое.
+    /// </summary>
+    private void ShowHidingMarkings(EntityUid body, List<Marking> applied, HumanoidVisualLayers layer)
+    {
+        foreach (var marking in applied)
+        {
+            if (!_marking.TryGetMarking(marking, out var proto) || proto.HidesLayers?.Contains(layer) != true)
+                continue;
+
+            foreach (var sprite in proto.Sprites)
+            {
+                if (sprite is not SpriteSpecifier.Rsi rsi)
+                    continue;
+
+                if (_sprite.LayerMapTryGet(body, $"{proto.ID}-{rsi.RsiState}", out var index, false))
+                    _sprite.LayerSetVisible(body, index, true);
+            }
         }
     }
 
@@ -69,5 +94,8 @@ public sealed class MarkingLayerHiderSystem : EntitySystem
 
         if (_sprite.LayerMapTryGet(body, layer, out var index, false))
             _sprite.LayerSetVisible(body, index, visible);
+
+        var ev = new HumanoidLayerVisibilityChangedEvent(layer, visible);
+        RaiseLocalEvent(body, ref ev);
     }
 }

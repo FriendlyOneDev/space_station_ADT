@@ -170,7 +170,7 @@ public sealed class ADTMakeupSystem : EntitySystem
 
         foreach (var marking in ent.Comp.Applied.Keys)
         {
-            if (!_proto.TryIndex(marking, out var proto))
+            if (!_proto.TryIndex(marking, out var proto) || !IsMarkingPresent(ent.Owner, marking, proto.BodyPart))
                 continue;
 
             args.Verbs.Add(new InteractionVerb
@@ -259,13 +259,54 @@ public sealed class ADTMakeupSystem : EntitySystem
         if (!TryComp<ADTAppliedMarkingsComponent>(target, out var applied))
             return false;
 
+        var stale = new List<ProtoId<MarkingPrototype>>();
+        var found = false;
+
         foreach (var marking in applied.Applied.Keys)
         {
             if (!_proto.TryIndex(marking, out var proto) || proto.BodyPart != layer)
                 continue;
 
+            if (!IsMarkingPresent(target, marking, layer))
+            {
+                stale.Add(marking);
+                continue;
+            }
+
+            if (found)
+                continue;
+
             existing = marking;
-            return true;
+            found = true;
+        }
+
+        foreach (var marking in stale)
+            applied.Applied.Remove(marking);
+
+        if (stale.Count > 0)
+            Dirty(target, applied);
+
+        return found;
+    }
+
+    /// <summary>
+    /// Проверяет, висит ли маркинг на теле: его могли снять мимо этой системы.
+    /// </summary>
+    private bool IsMarkingPresent(EntityUid target, ProtoId<MarkingPrototype> marking, HumanoidVisualLayers layer)
+    {
+        if (!_visualBody.TryGatherMarkingsData(target, null, out _, out _, out var applied))
+            return false;
+
+        foreach (var layers in applied.Values)
+        {
+            if (!layers.TryGetValue(layer, out var list))
+                continue;
+
+            foreach (var entry in list)
+            {
+                if (entry.MarkingId == marking)
+                    return true;
+            }
         }
 
         return false;
