@@ -20,7 +20,7 @@
   parent: ADTMakeupPaletteBase
   id: ADTMakeupPaletteBasic
   name: regular makeup palette
-  description: Pick a design, then apply it to yourself or someone else. Remove it with a verb on the wearer.
+  description: A couple of wells with the usual stuff: whiteface and a red nose.
   components:
   - type: Sprite
     sprite: ADT/Objects/Fun/general_paint.rsi
@@ -34,7 +34,7 @@
   parent: ADTMakeupPaletteBase
   id: ADTMakeupPaletteTheatrical
   name: theatrical makeup palette
-  description: Pick a design, then apply it to yourself or someone else. Remove it with a verb on the wearer.
+  description: The full stage set, everything from clown grins to mourning mimes.
   components:
   - type: Sprite
     sprite: ADT/Objects/Fun/clown_mime_paint.rsi

@@ -21,12 +21,10 @@ ent-ADTClownWigBallisticClown = баллистический клоунский 
 ent-ADTClownWigCluwne = парик клувеня
     .desc = { ent-ADTClownWigBase.desc }
 
-ent-ADTMakeupPaletteBase = палетка грима
-    .desc = Выберите рисунок, затем нанесите его на себя или на кого-нибудь ещё. Снимается вербой на том, кто его носит.
 ent-ADTMakeupPaletteBasic = палетка обычного грима
-    .desc = { ent-ADTMakeupPaletteBase.desc }
+    .desc = Пара ячеек с самым ходовым: белила да красный нос.
 ent-ADTMakeupPaletteTheatrical = палетка театрального грима
-    .desc = { ent-ADTMakeupPaletteBase.desc }
+    .desc = Полный сценический набор — от клоунских улыбок до скорбных мимов.
 
 marking-ADTWigClown = Классический клоунский парик
 marking-ADTWigBananaClown = Банановый клоунский парик

@@ -110,7 +110,6 @@ public sealed class ADTMakeupSystem : EntitySystem
         if (!_proto.TryIndex(resolved, out var proto))
             return;
 
-        // Парик нужно сначала снять, и только потом надеть другой.
         if (ent.Comp.Consumable && TryGetOccupant(target, proto.BodyPart, out _))
         {
             _popup.PopupEntity(Loc.GetString("adt-marking-occupied"), ent.Owner, user);
@@ -147,7 +146,6 @@ public sealed class ADTMakeupSystem : EntitySystem
             if (ent.Comp.Consumable)
                 return;
 
-            // Новый грим заменяет предыдущий на том же слое.
             SetMarking(target, occupant, false);
 
             if (TryComp<ADTAppliedMarkingsComponent>(target, out var previous))
