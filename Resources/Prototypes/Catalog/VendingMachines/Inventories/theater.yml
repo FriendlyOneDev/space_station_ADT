@@ -2,6 +2,15 @@
   id: AutoDrobeInventory
   startingInventory:
     ADTVendingCategoryHead: # ADT-Tweak
+        # ADT-Tweak-Start
+        ADTClownWigClown: 1
+        ADTClownWigBananaClown: 1
+        ADTClownWigSecurityClown: 1
+        ADTClownWigBlushingClown: 1
+        ADTClownWigAbyssClown: 1
+        ADTClownWigCluwne: 1
+        ADTClownWigBallisticClown: 1
+        # ADT-Tweak-End
         ClothingHeadHatJester: 1
         ClothingHeadHatJesterAlt: 1
         ClothingHeadHatCardborg: 2
@@ -71,6 +80,10 @@
         ADTClothingOuterCoatXCoat: 1 # ADT tweak
         # ADT-Tweak-end
     ADTVendingCategoryAccessories: # ADT-Tweak
+        # ADT-Tweak-Start
+        ADTMakeupPaletteBasic: 3
+        ADTMakeupPaletteTheatrical: 3
+        # ADT-Tweak-End
         ClothingMaskJoy: 2
         ClothingEyesBlindfold: 1
         ClothingMaskSadMime: 1

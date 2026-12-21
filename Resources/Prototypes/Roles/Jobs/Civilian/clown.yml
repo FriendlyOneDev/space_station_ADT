@@ -39,6 +39,10 @@
   storage:
     back:
     - RubberStampClown
+    # ADT-Tweak-Start
+    - ADTMakeupPaletteBasic
+    - ADTMakeupPaletteTheatrical
+    # ADT-Tweak-End
     - CrayonRainbow
 
 - type: chameleonOutfit

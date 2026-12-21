@@ -7,16 +7,28 @@ using Robust.Shared.Serialization;
 namespace Content.Shared.ADT.Makeup;
 
 /// <summary>
-/// Предмет наносит маркинг на цель и расходуется. Снимается вербой на цели.
+/// Предмет наносит маркинг на цель. Снимается вербой на цели.
 /// </summary>
 [RegisterComponent, NetworkedComponent]
 public sealed partial class ADTMarkingItemComponent : Component
 {
+    /// <summary>
+    /// Доступные варианты. Если больше одного, нужный выбирается вербой на предмете.
+    /// </summary>
     [DataField(required: true)]
-    public ProtoId<MarkingPrototype> Marking;
+    public List<ProtoId<MarkingPrototype>> Markings = new();
+
+    [DataField]
+    public ProtoId<MarkingPrototype>? Selected;
 
     [DataField]
     public TimeSpan Delay = TimeSpan.FromSeconds(2);
+
+    /// <summary>
+    /// Предмет исчезает при нанесении и возвращается при снятии маркинга.
+    /// </summary>
+    [DataField]
+    public bool Consumable;
 }
 
 /// <summary>
@@ -30,7 +42,11 @@ public sealed partial class ADTAppliedMarkingsComponent : Component
 }
 
 [Serializable, NetSerializable]
-public sealed partial class ADTApplyMarkingDoAfterEvent : SimpleDoAfterEvent;
+public sealed partial class ADTApplyMarkingDoAfterEvent : SimpleDoAfterEvent
+{
+    [DataField(required: true)]
+    public string Marking = default!;
+}
 
 [Serializable, NetSerializable]
 public sealed partial class ADTRemoveMarkingDoAfterEvent : SimpleDoAfterEvent

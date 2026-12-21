@@ -9,6 +9,7 @@
     size: Small
   - type: ADTMarkingItem
     delay: 2
+    consumable: true
 
 - type: entity
   parent: ADTClownWigBase
@@ -16,7 +17,7 @@
   name: classic clown wig
   components:
   - type: ADTMarkingItem
-    marking: ADTWigClown
+    markings: [ ADTWigClown ]
   - type: Sprite
     sprite: ADT/Objects/Fun/FaceMakeup/Clown.rsi
     state: equipped-HEAD
@@ -29,7 +30,7 @@
   name: banana clown wig
   components:
   - type: ADTMarkingItem
-    marking: ADTWigBananaClown
+    markings: [ ADTWigBananaClown ]
   - type: Sprite
     sprite: ADT/Objects/Fun/FaceMakeup/BananaClown.rsi
     state: equipped-HEAD
@@ -42,7 +43,7 @@
   name: security clown wig
   components:
   - type: ADTMarkingItem
-    marking: ADTWigSecurityClown
+    markings: [ ADTWigSecurityClown ]
   - type: Sprite
     sprite: ADT/Objects/Fun/FaceMakeup/SecurityClown.rsi
     state: equipped-HEAD
@@ -55,7 +56,7 @@
   name: blushing clown wig
   components:
   - type: ADTMarkingItem
-    marking: ADTWigBlushingClown
+    markings: [ ADTWigBlushingClown ]
   - type: Sprite
     sprite: ADT/Objects/Fun/FaceMakeup/BlushingClown.rsi
     state: equipped-HEAD
@@ -68,7 +69,7 @@
   name: abyss clown wig
   components:
   - type: ADTMarkingItem
-    marking: ADTWigAbyssClown
+    markings: [ ADTWigAbyssClown ]
   - type: Sprite
     sprite: ADT/Objects/Fun/FaceMakeup/AbyssClown.rsi
     state: equipped-HEAD
@@ -81,7 +82,7 @@
   name: ballistic clown wig
   components:
   - type: ADTMarkingItem
-    marking: ADTWigBallisticClown
+    markings: [ ADTWigBallisticClown ]
   - type: Sprite
     sprite: ADT/Objects/Fun/FaceMakeup/BallisticClown.rsi
     state: equipped-HEAD
@@ -94,7 +95,7 @@
   name: cluwne wig
   components:
   - type: ADTMarkingItem
-    marking: ADTWigCluwne
+    markings: [ ADTWigCluwne ]
   - type: Sprite
     sprite: ADT/Objects/Fun/FaceMakeup/Cluwne.rsi
     state: equipped-HEAD

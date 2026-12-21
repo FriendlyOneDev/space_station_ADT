@@ -1,0 +1,47 @@
+- type: entity
+  parent: BaseItem
+  id: ADTMakeupPaletteBase
+  abstract: true
+  components:
+  - type: Item
+    size: Small
+  - type: ADTMarkingItem
+    delay: 5
+
+- type: entity
+  parent: ADTMakeupPaletteBase
+  id: ADTMakeupPaletteBasic
+  name: regular makeup palette
+  description: Pick a design, then apply it to yourself or someone else. Remove it with a verb on the wearer.
+  components:
+  - type: Sprite
+    sprite: ADT/Objects/Fun/general_paint.rsi
+    state: icon
+  - type: ADTMarkingItem
+    markings:
+    - ADTMakeupClown
+    - ADTMakeupMime
+
+- type: entity
+  parent: ADTMakeupPaletteBase
+  id: ADTMakeupPaletteTheatrical
+  name: theatrical makeup palette
+  description: Pick a design, then apply it to yourself or someone else. Remove it with a verb on the wearer.
+  components:
+  - type: Sprite
+    sprite: ADT/Objects/Fun/clown_mime_paint.rsi
+    state: icon
+  - type: ADTMarkingItem
+    markings:
+    - ADTMakeupClown
+    - ADTMakeupBananaClown
+    - ADTMakeupSecurityClown
+    - ADTMakeupBlushingClown
+    - ADTMakeupAbyssClown
+    - ADTMakeupBallisticClown
+    - ADTMakeupCluwne
+    - ADTMakeupMime
+    - ADTMakeupBlushingMime
+    - ADTMakeupSadMime
+    - ADTMakeupScaredMime
+    - ADTMakeupSecurityMime

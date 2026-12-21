@@ -38,6 +38,10 @@
   storage:
     back:
     - RubberStampMime
+    # ADT-Tweak-Start
+    - ADTMakeupPaletteTheatrical
+    - ADTMakeupPaletteBasic
+    # ADT-Tweak-End
 
 - type: entity
   parent: BaseAction

@@ -4,6 +4,7 @@ using Content.Shared.DoAfter;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
+using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.Interaction;
 using Content.Shared.Popups;
 using Content.Shared.Verbs;
@@ -13,6 +14,17 @@ namespace Content.Server.ADT.Makeup;
 
 public sealed class ADTMakeupSystem : EntitySystem
 {
+    /// <summary>
+    /// Суффикс варианта маркинга под вид цели: ADTMakeupClown -> ADTMakeupClownVox.
+    /// </summary>
+    private static readonly Dictionary<string, string> SpeciesVariants = new()
+    {
+        ["Reptilian"] = "Reptilian",
+        ["Vox"] = "Vox",
+        ["Vulpkanin"] = "Vulpkanin",
+        ["VulpkaninSpecies"] = "Vulpkanin",
+    };
+
     [Dependency] private readonly IPrototypeManager _proto = default!;
     [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
     [Dependency] private readonly SharedHandsSystem _hands = default!;
@@ -24,8 +36,9 @@ public sealed class ADTMakeupSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<ADTMarkingItemComponent, AfterInteractEvent>(OnAfterInteract);
+        SubscribeLocalEvent<ADTMarkingItemComponent, GetVerbsEvent<Verb>>(OnGetSelectVerbs);
         SubscribeLocalEvent<ADTMarkingItemComponent, ADTApplyMarkingDoAfterEvent>(OnApplyFinished);
-        SubscribeLocalEvent<ADTAppliedMarkingsComponent, GetVerbsEvent<InteractionVerb>>(OnGetVerbs);
+        SubscribeLocalEvent<ADTAppliedMarkingsComponent, GetVerbsEvent<InteractionVerb>>(OnGetRemoveVerbs);
         SubscribeLocalEvent<ADTAppliedMarkingsComponent, ADTRemoveMarkingDoAfterEvent>(OnRemoveFinished);
     }
 
@@ -34,12 +47,23 @@ public sealed class ADTMakeupSystem : EntitySystem
         if (args.Handled || !args.CanReach || args.Target is not { } target)
             return;
 
-        if (!HasComp<HumanoidProfileComponent>(target))
+        if (!TryComp<HumanoidProfileComponent>(target, out var humanoid))
             return;
 
         args.Handled = true;
 
-        var doAfter = new DoAfterArgs(EntityManager, args.User, ent.Comp.Delay, new ADTApplyMarkingDoAfterEvent(), ent.Owner, target, ent.Owner)
+        var selected = ent.Comp.Markings.Count == 1 ? ent.Comp.Markings[0] : ent.Comp.Selected;
+
+        if (selected is not { } marking)
+        {
+            _popup.PopupEntity(Loc.GetString("adt-marking-not-selected"), ent.Owner, args.User);
+            return;
+        }
+
+        var ev = new ADTApplyMarkingDoAfterEvent { Marking = ResolveVariant(marking, humanoid.Species) };
+        var delay = target == args.User ? ent.Comp.Delay * 0.4 : ent.Comp.Delay;
+
+        var doAfter = new DoAfterArgs(EntityManager, args.User, delay, ev, ent.Owner, target, ent.Owner)
         {
             BreakOnDamage = true,
             BreakOnMove = true,
@@ -51,6 +75,35 @@ public sealed class ADTMakeupSystem : EntitySystem
         _doAfter.TryStartDoAfter(doAfter);
     }
 
+    private void OnGetSelectVerbs(Entity<ADTMarkingItemComponent> ent, ref GetVerbsEvent<Verb> args)
+    {
+        if (!args.CanInteract || !args.CanAccess || ent.Comp.Markings.Count < 2)
+            return;
+
+        var category = new VerbCategory("adt-marking-select-category", null);
+
+        foreach (var marking in ent.Comp.Markings)
+        {
+            if (!_proto.TryIndex(marking, out var proto))
+                continue;
+
+            var user = args.User;
+            var entity = ent;
+
+            args.Verbs.Add(new Verb
+            {
+                Category = category,
+                Text = Loc.GetString($"marking-{proto.ID}"),
+                Priority = marking == ent.Comp.Selected ? 1 : 0,
+                Act = () =>
+                {
+                    entity.Comp.Selected = marking;
+                    _popup.PopupEntity(Loc.GetString("adt-marking-selected", ("name", Loc.GetString($"marking-{proto.ID}"))), entity.Owner, user);
+                },
+            });
+        }
+    }
+
     private void OnApplyFinished(Entity<ADTMarkingItemComponent> ent, ref ADTApplyMarkingDoAfterEvent args)
     {
         if (args.Cancelled || args.Handled || args.Target is not { } target)
@@ -58,18 +111,20 @@ public sealed class ADTMakeupSystem : EntitySystem
 
         args.Handled = true;
 
-        if (!SetMarking(target, ent.Comp.Marking, true))
+        if (!SetMarking(target, args.Marking, true))
             return;
 
         var applied = EnsureComp<ADTAppliedMarkingsComponent>(target);
-        applied.Applied[ent.Comp.Marking] = MetaData(ent.Owner).EntityPrototype?.ID ?? string.Empty;
+        applied.Applied[args.Marking] = ent.Comp.Consumable ? MetaData(ent.Owner).EntityPrototype?.ID ?? string.Empty : string.Empty;
         Dirty(target, applied);
 
         _popup.PopupEntity(Loc.GetString("adt-marking-applied", ("target", target)), target, args.User);
-        QueueDel(ent.Owner);
+
+        if (ent.Comp.Consumable)
+            QueueDel(ent.Owner);
     }
 
-    private void OnGetVerbs(Entity<ADTAppliedMarkingsComponent> ent, ref GetVerbsEvent<InteractionVerb> args)
+    private void OnGetRemoveVerbs(Entity<ADTAppliedMarkingsComponent> ent, ref GetVerbsEvent<InteractionVerb> args)
     {
         if (!args.CanInteract || !args.CanAccess)
             return;
@@ -81,11 +136,9 @@ public sealed class ADTMakeupSystem : EntitySystem
             if (!_proto.TryIndex(marking, out var proto))
                 continue;
 
-            var name = Loc.GetString($"marking-{proto.ID}");
-
             args.Verbs.Add(new InteractionVerb
             {
-                Text = Loc.GetString("adt-marking-remove-verb", ("name", name)),
+                Text = Loc.GetString("adt-marking-remove-verb", ("name", Loc.GetString($"marking-{proto.ID}"))),
                 Act = () => StartRemove(ent, marking, user),
             });
         }
@@ -94,8 +147,9 @@ public sealed class ADTMakeupSystem : EntitySystem
     private void StartRemove(Entity<ADTAppliedMarkingsComponent> ent, ProtoId<MarkingPrototype> marking, EntityUid user)
     {
         var ev = new ADTRemoveMarkingDoAfterEvent { Marking = marking };
+        var delay = TimeSpan.FromSeconds(ent.Owner == user ? 1 : 2);
 
-        var doAfter = new DoAfterArgs(EntityManager, user, TimeSpan.FromSeconds(2), ev, ent.Owner, ent.Owner)
+        var doAfter = new DoAfterArgs(EntityManager, user, delay, ev, ent.Owner, ent.Owner)
         {
             BreakOnDamage = true,
             BreakOnMove = true,
@@ -130,6 +184,19 @@ public sealed class ADTMakeupSystem : EntitySystem
 
         if (ent.Comp.Applied.Count == 0)
             RemCompDeferred<ADTAppliedMarkingsComponent>(ent.Owner);
+    }
+
+    /// <summary>
+    /// Подбирает вариант маркинга под вид цели, если такой прототип есть.
+    /// </summary>
+    private ProtoId<MarkingPrototype> ResolveVariant(ProtoId<MarkingPrototype> marking, ProtoId<SpeciesPrototype> species)
+    {
+        if (!SpeciesVariants.TryGetValue(species, out var suffix))
+            return marking;
+
+        var variant = marking + suffix;
+
+        return _proto.HasIndex<MarkingPrototype>(variant) ? variant : marking;
     }
 
     /// <summary>
