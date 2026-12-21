@@ -7,6 +7,7 @@ using Content.Shared.Humanoid.Markings;
 using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.Interaction;
 using Content.Shared.Popups;
+using Content.Shared.UserInterface;
 using Content.Shared.Verbs;
 using Robust.Shared.Prototypes;
 
@@ -28,7 +29,9 @@ public sealed class ADTMakeupSystem : EntitySystem
     [Dependency] private readonly IPrototypeManager _proto = default!;
     [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
     [Dependency] private readonly SharedHandsSystem _hands = default!;
+    [Dependency] private readonly SharedInteractionSystem _interaction = default!;
     [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] private readonly SharedUserInterfaceSystem _userInterface = default!;
     [Dependency] private readonly SharedVisualBodySystem _visualBody = default!;
 
     public override void Initialize()
@@ -36,10 +39,17 @@ public sealed class ADTMakeupSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<ADTMarkingItemComponent, AfterInteractEvent>(OnAfterInteract);
-        SubscribeLocalEvent<ADTMarkingItemComponent, GetVerbsEvent<Verb>>(OnGetSelectVerbs);
+        SubscribeLocalEvent<ADTMarkingItemComponent, BeforeActivatableUIOpenEvent>(OnBeforeUiOpen);
         SubscribeLocalEvent<ADTMarkingItemComponent, ADTApplyMarkingDoAfterEvent>(OnApplyFinished);
         SubscribeLocalEvent<ADTAppliedMarkingsComponent, GetVerbsEvent<InteractionVerb>>(OnGetRemoveVerbs);
         SubscribeLocalEvent<ADTAppliedMarkingsComponent, ADTRemoveMarkingDoAfterEvent>(OnRemoveFinished);
+
+        Subs.BuiEvents<ADTMarkingItemComponent>(ADTMakeupUiKey.Key,
+            subs =>
+            {
+                subs.Event<ADTMakeupSelectMessage>(OnUiSelect);
+                subs.Event<BoundUIClosedEvent>(OnUiClosed);
+            });
     }
 
     private void OnAfterInteract(Entity<ADTMarkingItemComponent> ent, ref AfterInteractEvent args)
@@ -52,18 +62,53 @@ public sealed class ADTMakeupSystem : EntitySystem
 
         args.Handled = true;
 
-        var selected = ent.Comp.Markings.Count == 1 ? ent.Comp.Markings[0] : ent.Comp.Selected;
-
-        if (selected is not { } marking)
+        if (ent.Comp.Markings.Count != 1)
         {
-            _popup.PopupEntity(Loc.GetString("adt-marking-not-selected"), ent.Owner, args.User);
+            SetTarget(ent, target);
+            _userInterface.TryOpenUi(ent.Owner, ADTMakeupUiKey.Key, args.User);
             return;
         }
 
-        var ev = new ADTApplyMarkingDoAfterEvent { Marking = ResolveVariant(marking, humanoid.Species) };
-        var delay = target == args.User ? ent.Comp.Delay * 0.4 : ent.Comp.Delay;
+        StartApply(ent, target, humanoid.Species, ent.Comp.Markings[0], args.User);
+    }
 
-        var doAfter = new DoAfterArgs(EntityManager, args.User, delay, ev, ent.Owner, target, ent.Owner)
+    private void OnBeforeUiOpen(Entity<ADTMarkingItemComponent> ent, ref BeforeActivatableUIOpenEvent args)
+    {
+        SetTarget(ent, args.User);
+    }
+
+    private void OnUiClosed(Entity<ADTMarkingItemComponent> ent, ref BoundUIClosedEvent args)
+    {
+        SetTarget(ent, null);
+    }
+
+    private void OnUiSelect(Entity<ADTMarkingItemComponent> ent, ref ADTMakeupSelectMessage args)
+    {
+        if (ent.Comp.Target is not { } target || !ent.Comp.Markings.Contains(args.Marking))
+            return;
+
+        if (!TryComp<HumanoidProfileComponent>(target, out var humanoid))
+            return;
+
+        if (!_interaction.InRangeUnobstructed(args.Actor, target))
+            return;
+
+        StartApply(ent, target, humanoid.Species, args.Marking, args.Actor);
+        _userInterface.CloseUi(ent.Owner, ADTMakeupUiKey.Key, args.Actor);
+    }
+
+    private void SetTarget(Entity<ADTMarkingItemComponent> ent, EntityUid? target)
+    {
+        ent.Comp.Target = target;
+        Dirty(ent);
+    }
+
+    private void StartApply(Entity<ADTMarkingItemComponent> ent, EntityUid target, ProtoId<SpeciesPrototype> species, ProtoId<MarkingPrototype> marking, EntityUid user)
+    {
+        var ev = new ADTApplyMarkingDoAfterEvent { Marking = ResolveVariant(marking, species) };
+        var delay = target == user ? ent.Comp.Delay * 0.4 : ent.Comp.Delay;
+
+        var doAfter = new DoAfterArgs(EntityManager, user, delay, ev, ent.Owner, target, ent.Owner)
         {
             BreakOnDamage = true,
             BreakOnMove = true,
@@ -73,35 +118,6 @@ public sealed class ADTMakeupSystem : EntitySystem
         };
 
         _doAfter.TryStartDoAfter(doAfter);
-    }
-
-    private void OnGetSelectVerbs(Entity<ADTMarkingItemComponent> ent, ref GetVerbsEvent<Verb> args)
-    {
-        if (!args.CanInteract || !args.CanAccess || ent.Comp.Markings.Count < 2)
-            return;
-
-        var category = new VerbCategory("adt-marking-select-category", null);
-
-        foreach (var marking in ent.Comp.Markings)
-        {
-            if (!_proto.TryIndex(marking, out var proto))
-                continue;
-
-            var user = args.User;
-            var entity = ent;
-
-            args.Verbs.Add(new Verb
-            {
-                Category = category,
-                Text = Loc.GetString($"marking-{proto.ID}"),
-                Priority = marking == ent.Comp.Selected ? 1 : 0,
-                Act = () =>
-                {
-                    entity.Comp.Selected = marking;
-                    _popup.PopupEntity(Loc.GetString("adt-marking-selected", ("name", Loc.GetString($"marking-{proto.ID}"))), entity.Owner, user);
-                },
-            });
-        }
     }
 
     private void OnApplyFinished(Entity<ADTMarkingItemComponent> ent, ref ADTApplyMarkingDoAfterEvent args)

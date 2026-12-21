@@ -7,6 +7,14 @@
     size: Small
   - type: ADTMarkingItem
     delay: 5
+  - type: ActivatableUI
+    key: enum.ADTMakeupUiKey.Key
+    inHandsOnly: true
+    requireActiveHand: true
+  - type: UserInterface
+    interfaces:
+      enum.ADTMakeupUiKey.Key:
+        type: ADTMakeupBoundUserInterface
 
 - type: entity
   parent: ADTMakeupPaletteBase

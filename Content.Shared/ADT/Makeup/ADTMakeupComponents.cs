@@ -9,17 +9,20 @@ namespace Content.Shared.ADT.Makeup;
 /// <summary>
 /// Предмет наносит маркинг на цель. Снимается вербой на цели.
 /// </summary>
-[RegisterComponent, NetworkedComponent]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class ADTMarkingItemComponent : Component
 {
     /// <summary>
-    /// Доступные варианты. Если больше одного, нужный выбирается вербой на предмете.
+    /// Доступные варианты. Если больше одного, нужный выбирается в интерфейсе.
     /// </summary>
-    [DataField(required: true)]
+    [DataField(required: true), AutoNetworkedField]
     public List<ProtoId<MarkingPrototype>> Markings = new();
 
-    [DataField]
-    public ProtoId<MarkingPrototype>? Selected;
+    /// <summary>
+    /// Цель, открывшая интерфейс. Нужна для проверки сообщений интерфейса.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public EntityUid? Target;
 
     [DataField]
     public TimeSpan Delay = TimeSpan.FromSeconds(2);
@@ -39,6 +42,23 @@ public sealed partial class ADTAppliedMarkingsComponent : Component
 {
     [DataField, AutoNetworkedField]
     public Dictionary<ProtoId<MarkingPrototype>, EntProtoId> Applied = new();
+}
+
+[Serializable, NetSerializable]
+public enum ADTMakeupUiKey : byte
+{
+    Key,
+}
+
+[Serializable, NetSerializable]
+public sealed class ADTMakeupSelectMessage : BoundUserInterfaceMessage
+{
+    public ADTMakeupSelectMessage(string marking)
+    {
+        Marking = marking;
+    }
+
+    public string Marking { get; }
 }
 
 [Serializable, NetSerializable]
