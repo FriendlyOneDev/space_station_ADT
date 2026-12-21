@@ -2,6 +2,7 @@ adt-marking-applied = { CAPITALIZE($target) } теперь носит это.
 adt-marking-removed = С { $target } это сняли.
 adt-marking-remove-verb = Снять: { $name }
 adt-makeup-window-title = Выбор грима
+adt-marking-occupied = Сначала нужно снять то, что уже надето.
 
 ent-ADTClownWigBase = клоунский парик
     .desc = Цветастый парик. Надевается надолго — пока кто-нибудь не стянет.

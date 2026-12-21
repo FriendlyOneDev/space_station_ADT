@@ -105,7 +105,19 @@ public sealed class ADTMakeupSystem : EntitySystem
 
     private void StartApply(Entity<ADTMarkingItemComponent> ent, EntityUid target, ProtoId<SpeciesPrototype> species, ProtoId<MarkingPrototype> marking, EntityUid user)
     {
-        var ev = new ADTApplyMarkingDoAfterEvent { Marking = ResolveVariant(marking, species) };
+        var resolved = ResolveVariant(marking, species);
+
+        if (!_proto.TryIndex(resolved, out var proto))
+            return;
+
+        // Парик нужно сначала снять, и только потом надеть другой.
+        if (ent.Comp.Consumable && TryGetOccupant(target, proto.BodyPart, out _))
+        {
+            _popup.PopupEntity(Loc.GetString("adt-marking-occupied"), ent.Owner, user);
+            return;
+        }
+
+        var ev = new ADTApplyMarkingDoAfterEvent { Marking = resolved };
         var delay = target == user ? ent.Comp.Delay * 0.4 : ent.Comp.Delay;
 
         var doAfter = new DoAfterArgs(EntityManager, user, delay, ev, ent.Owner, target, ent.Owner)
@@ -126,6 +138,21 @@ public sealed class ADTMakeupSystem : EntitySystem
             return;
 
         args.Handled = true;
+
+        if (!_proto.TryIndex<MarkingPrototype>(args.Marking, out var proto))
+            return;
+
+        if (TryGetOccupant(target, proto.BodyPart, out var occupant) && occupant != args.Marking)
+        {
+            if (ent.Comp.Consumable)
+                return;
+
+            // Новый грим заменяет предыдущий на том же слое.
+            SetMarking(target, occupant, false);
+
+            if (TryComp<ADTAppliedMarkingsComponent>(target, out var previous))
+                previous.Applied.Remove(occupant);
+        }
 
         if (!SetMarking(target, args.Marking, true))
             return;
@@ -200,6 +227,28 @@ public sealed class ADTMakeupSystem : EntitySystem
 
         if (ent.Comp.Applied.Count == 0)
             RemCompDeferred<ADTAppliedMarkingsComponent>(ent.Owner);
+    }
+
+    /// <summary>
+    /// Ищет уже нанесённый этой системой маркинг на том же слое.
+    /// </summary>
+    private bool TryGetOccupant(EntityUid target, HumanoidVisualLayers layer, out ProtoId<MarkingPrototype> existing)
+    {
+        existing = default;
+
+        if (!TryComp<ADTAppliedMarkingsComponent>(target, out var applied))
+            return false;
+
+        foreach (var marking in applied.Applied.Keys)
+        {
+            if (!_proto.TryIndex(marking, out var proto) || proto.BodyPart != layer)
+                continue;
+
+            existing = marking;
+            return true;
+        }
+
+        return false;
     }
 
     /// <summary>
