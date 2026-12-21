@@ -20,7 +20,7 @@
   parent: ADTMakeupPaletteBase
   id: ADTMakeupPaletteBasic
   name: regular makeup palette
-  description: A couple of wells with the usual stuff: whiteface and a red nose.
+  description: A couple of wells with the usual stuff, whiteface and a red nose.
   components:
   - type: Sprite
     sprite: ADT/Objects/Fun/general_paint.rsi
