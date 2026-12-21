@@ -769,6 +769,7 @@
 - type: loadoutGroup
   id: MimeMask
   name: loadout-group-mime-mask
+  minLimit: 0 # ADT-Tweak
   loadouts:
   - MimeMask
   - MimeMaskSad

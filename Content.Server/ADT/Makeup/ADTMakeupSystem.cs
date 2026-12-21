@@ -154,12 +154,8 @@ public sealed class ADTMakeupSystem : EntitySystem
                 previous.Applied.Remove(occupant);
         }
 
-        if (!SetMarking(target, args.Marking, true))
+        if (!AddMarking(target, args.Marking, ent.Comp.Consumable ? MetaData(ent.Owner).EntityPrototype?.ID ?? string.Empty : string.Empty))
             return;
-
-        var applied = EnsureComp<ADTAppliedMarkingsComponent>(target);
-        applied.Applied[args.Marking] = ent.Comp.Consumable ? MetaData(ent.Owner).EntityPrototype?.ID ?? string.Empty : string.Empty;
-        Dirty(target, applied);
 
         _popup.PopupEntity(Loc.GetString("adt-marking-applied", ("target", target)), target, args.User);
 
@@ -227,6 +223,32 @@ public sealed class ADTMakeupSystem : EntitySystem
 
         if (ent.Comp.Applied.Count == 0)
             RemCompDeferred<ADTAppliedMarkingsComponent>(ent.Owner);
+    }
+
+    /// <summary>
+    /// Наносит маркинг с учётом вида цели. Используется при споне на роль.
+    /// </summary>
+    public bool ApplyMarking(EntityUid target, ProtoId<MarkingPrototype> marking, EntProtoId? item = null)
+    {
+        if (!TryComp<HumanoidProfileComponent>(target, out var humanoid))
+            return false;
+
+        return AddMarking(target, ResolveVariant(marking, humanoid.Species), item ?? string.Empty);
+    }
+
+    /// <summary>
+    /// Наносит маркинг и запоминает его, чтобы работала верба снятия.
+    /// </summary>
+    private bool AddMarking(EntityUid target, ProtoId<MarkingPrototype> marking, EntProtoId item)
+    {
+        if (!SetMarking(target, marking, true))
+            return false;
+
+        var applied = EnsureComp<ADTAppliedMarkingsComponent>(target);
+        applied.Applied[marking] = item;
+        Dirty(target, applied);
+
+        return true;
     }
 
     /// <summary>

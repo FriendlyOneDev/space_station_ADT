@@ -25,6 +25,8 @@
   - !type:AddLanguageSpecial
     languages:
       SignLanguage: Speak
+  - !type:ADTApplyMarkingSpecial
+    markings: [ ADTMakeupMime ]
   # ADT-Tweak end
 
 - type: startingGear
@@ -34,12 +36,12 @@
     #shoes: ClothingShoesColorWhite ADT-Tweak
     id: MimePDA
     pocket1: CrayonMime
+    pocket2: ADTMakeupPaletteTheatrical # ADT-Tweak
     ears: ClothingHeadsetService
   storage:
     back:
     - RubberStampMime
     # ADT-Tweak-Start
-    - ADTMakeupPaletteTheatrical
     - ADTMakeupPaletteBasic
     # ADT-Tweak-End
 

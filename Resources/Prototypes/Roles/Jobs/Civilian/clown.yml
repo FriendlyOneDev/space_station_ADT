@@ -23,6 +23,12 @@
       interval: 10
   - !type:AddImplantSpecial
     implants: [ SadTromboneImplant ]
+  # ADT-Tweak-Start
+  - !type:ADTApplyMarkingSpecial
+    markings: [ ADTMakeupClown, ADTWigClown ]
+    items:
+      ADTWigClown: ADTClownWigClown
+  # ADT-Tweak-End
 
 - type: startingGear
   id: ClownGear
@@ -39,10 +45,7 @@
   storage:
     back:
     - RubberStampClown
-    # ADT-Tweak-Start
-    - ADTMakeupPaletteBasic
-    - ADTMakeupPaletteTheatrical
-    # ADT-Tweak-End
+    - ADTMakeupPaletteTheatrical # ADT-Tweak
     - CrayonRainbow
 
 - type: chameleonOutfit
