@@ -48,6 +48,13 @@
   priority: 7
 
 - type: vendingMachineCategory
+  id: ADTVendingCategoryWigs
+  name: vending-category-wigs
+  icon: ADTClownWigClown
+  accentColor: "#f0abfc"
+  priority: 8
+
+- type: vendingMachineCategory
   id: ADTVendingCategoryAlcohol
   name: vending-category-alcohol
   icon: DrinkVodkaBottleFull

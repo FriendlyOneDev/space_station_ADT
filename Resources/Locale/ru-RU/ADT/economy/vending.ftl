@@ -14,6 +14,7 @@ vending-category-head = Головные уборы
 vending-category-accessories = Аксессуары
 vending-category-outer = Верхняя одежда
 vending-category-underwear = Нижнее бельё
+vending-category-wigs = Парики
 vending-category-alcohol = Алкогольные
 vending-category-nonalcohol = Безалкогольное
 vending-category-fillers = Инвентарь
