@@ -9,6 +9,7 @@
   bodyPart: Head
   groupWhitelist: [ ADTMakeupOnly ]
   canBeDisplaced: false
+  hidesLayers: [ Eyes ]
   sprites:
   - sprite: ADT/Objects/Fun/FaceMakeup/Clown.rsi
     state: face
@@ -18,6 +19,7 @@
   bodyPart: Head
   groupWhitelist: [ ADTMakeupOnly ]
   canBeDisplaced: false
+  hidesLayers: [ Eyes ]
   sprites:
   - sprite: ADT/Objects/Fun/FaceMakeup/Clown.rsi
     state: face-reptilian
@@ -27,6 +29,7 @@
   bodyPart: Head
   groupWhitelist: [ ADTMakeupOnly ]
   canBeDisplaced: false
+  hidesLayers: [ Eyes ]
   sprites:
   - sprite: ADT/Objects/Fun/FaceMakeup/Clown.rsi
     state: face-vox
@@ -36,6 +39,7 @@
   bodyPart: Head
   groupWhitelist: [ ADTMakeupOnly ]
   canBeDisplaced: false
+  hidesLayers: [ Eyes ]
   sprites:
   - sprite: ADT/Objects/Fun/FaceMakeup/Clown.rsi
     state: face-vulpkanin
@@ -46,6 +50,7 @@
   bodyPart: Head
   groupWhitelist: [ ADTMakeupOnly ]
   canBeDisplaced: false
+  hidesLayers: [ Eyes ]
   sprites:
   - sprite: ADT/Objects/Fun/FaceMakeup/BlushingClown.rsi
     state: face
@@ -55,6 +60,7 @@
   bodyPart: Head
   groupWhitelist: [ ADTMakeupOnly ]
   canBeDisplaced: false
+  hidesLayers: [ Eyes ]
   sprites:
   - sprite: ADT/Objects/Fun/FaceMakeup/BlushingClown.rsi
     state: face-reptilian
@@ -64,6 +70,7 @@
   bodyPart: Head
   groupWhitelist: [ ADTMakeupOnly ]
   canBeDisplaced: false
+  hidesLayers: [ Eyes ]
   sprites:
   - sprite: ADT/Objects/Fun/FaceMakeup/BlushingClown.rsi
     state: face-vox
@@ -73,6 +80,7 @@
   bodyPart: Head
   groupWhitelist: [ ADTMakeupOnly ]
   canBeDisplaced: false
+  hidesLayers: [ Eyes ]
   sprites:
   - sprite: ADT/Objects/Fun/FaceMakeup/BlushingClown.rsi
     state: face-vulpkanin
@@ -83,6 +91,7 @@
   bodyPart: Head
   groupWhitelist: [ ADTMakeupOnly ]
   canBeDisplaced: false
+  hidesLayers: [ Eyes ]
   sprites:
   - sprite: ADT/Objects/Fun/FaceMakeup/BananaClown.rsi
     state: face
@@ -92,6 +101,7 @@
   bodyPart: Head
   groupWhitelist: [ ADTMakeupOnly ]
   canBeDisplaced: false
+  hidesLayers: [ Eyes ]
   sprites:
   - sprite: ADT/Objects/Fun/FaceMakeup/BananaClown.rsi
     state: face-reptilian
@@ -101,6 +111,7 @@
   bodyPart: Head
   groupWhitelist: [ ADTMakeupOnly ]
   canBeDisplaced: false
+  hidesLayers: [ Eyes ]
   sprites:
   - sprite: ADT/Objects/Fun/FaceMakeup/BananaClown.rsi
     state: face-vox
@@ -111,6 +122,7 @@
   bodyPart: Head
   groupWhitelist: [ ADTMakeupOnly ]
   canBeDisplaced: false
+  hidesLayers: [ Eyes ]
   sprites:
   - sprite: ADT/Objects/Fun/FaceMakeup/SecurityClown.rsi
     state: face
@@ -120,6 +132,7 @@
   bodyPart: Head
   groupWhitelist: [ ADTMakeupOnly ]
   canBeDisplaced: false
+  hidesLayers: [ Eyes ]
   sprites:
   - sprite: ADT/Objects/Fun/FaceMakeup/SecurityClown.rsi
     state: face-reptilian
@@ -129,6 +142,7 @@
   bodyPart: Head
   groupWhitelist: [ ADTMakeupOnly ]
   canBeDisplaced: false
+  hidesLayers: [ Eyes ]
   sprites:
   - sprite: ADT/Objects/Fun/FaceMakeup/SecurityClown.rsi
     state: face-vox
@@ -139,6 +153,7 @@
   bodyPart: Head
   groupWhitelist: [ ADTMakeupOnly ]
   canBeDisplaced: false
+  hidesLayers: [ Eyes ]
   sprites:
   - sprite: ADT/Objects/Fun/FaceMakeup/AbyssClown.rsi
     state: face
@@ -149,6 +164,7 @@
   bodyPart: Head
   groupWhitelist: [ ADTMakeupOnly ]
   canBeDisplaced: false
+  hidesLayers: [ Eyes ]
   sprites:
   - sprite: ADT/Objects/Fun/FaceMakeup/BallisticClown.rsi
     state: face
@@ -159,6 +175,7 @@
   bodyPart: Head
   groupWhitelist: [ ADTMakeupOnly ]
   canBeDisplaced: false
+  hidesLayers: [ Eyes ]
   sprites:
   - sprite: ADT/Objects/Fun/FaceMakeup/Cluwne.rsi
     state: face
@@ -168,6 +185,7 @@
   bodyPart: Head
   groupWhitelist: [ ADTMakeupOnly ]
   canBeDisplaced: false
+  hidesLayers: [ Eyes ]
   sprites:
   - sprite: ADT/Objects/Fun/FaceMakeup/Cluwne.rsi
     state: face-reptilian
@@ -177,6 +195,7 @@
   bodyPart: Head
   groupWhitelist: [ ADTMakeupOnly ]
   canBeDisplaced: false
+  hidesLayers: [ Eyes ]
   sprites:
   - sprite: ADT/Objects/Fun/FaceMakeup/Cluwne.rsi
     state: face-vox
@@ -186,6 +205,7 @@
   bodyPart: Head
   groupWhitelist: [ ADTMakeupOnly ]
   canBeDisplaced: false
+  hidesLayers: [ Eyes ]
   sprites:
   - sprite: ADT/Objects/Fun/FaceMakeup/Cluwne.rsi
     state: face-vulpkanin
@@ -196,6 +216,7 @@
   bodyPart: Head
   groupWhitelist: [ ADTMakeupOnly ]
   canBeDisplaced: false
+  hidesLayers: [ Eyes ]
   sprites:
   - sprite: Clothing/Mask/mime.rsi
     state: equipped-MASK
@@ -205,6 +226,7 @@
   bodyPart: Head
   groupWhitelist: [ ADTMakeupOnly ]
   canBeDisplaced: false
+  hidesLayers: [ Eyes ]
   sprites:
   - sprite: Clothing/Mask/mime.rsi
     state: equipped-MASK-reptilian
@@ -214,6 +236,7 @@
   bodyPart: Head
   groupWhitelist: [ ADTMakeupOnly ]
   canBeDisplaced: false
+  hidesLayers: [ Eyes ]
   sprites:
   - sprite: Clothing/Mask/mime.rsi
     state: equipped-MASK-vox
@@ -223,6 +246,7 @@
   bodyPart: Head
   groupWhitelist: [ ADTMakeupOnly ]
   canBeDisplaced: false
+  hidesLayers: [ Eyes ]
   sprites:
   - sprite: Clothing/Mask/mime.rsi
     state: equipped-MASK-vulpkanin
@@ -233,6 +257,7 @@
   bodyPart: Head
   groupWhitelist: [ ADTMakeupOnly ]
   canBeDisplaced: false
+  hidesLayers: [ Eyes ]
   sprites:
   - sprite: Clothing/Mask/blushingmime.rsi
     state: equipped-MASK
@@ -242,6 +267,7 @@
   bodyPart: Head
   groupWhitelist: [ ADTMakeupOnly ]
   canBeDisplaced: false
+  hidesLayers: [ Eyes ]
   sprites:
   - sprite: Clothing/Mask/blushingmime.rsi
     state: equipped-MASK-reptilian
@@ -251,6 +277,7 @@
   bodyPart: Head
   groupWhitelist: [ ADTMakeupOnly ]
   canBeDisplaced: false
+  hidesLayers: [ Eyes ]
   sprites:
   - sprite: Clothing/Mask/blushingmime.rsi
     state: equipped-MASK-vox
@@ -260,6 +287,7 @@
   bodyPart: Head
   groupWhitelist: [ ADTMakeupOnly ]
   canBeDisplaced: false
+  hidesLayers: [ Eyes ]
   sprites:
   - sprite: Clothing/Mask/blushingmime.rsi
     state: equipped-MASK-vulpkanin
@@ -270,6 +298,7 @@
   bodyPart: Head
   groupWhitelist: [ ADTMakeupOnly ]
   canBeDisplaced: false
+  hidesLayers: [ Eyes ]
   sprites:
   - sprite: ADT/Clothing/Mask/sadmime.rsi
     state: equipped-MASK
@@ -279,6 +308,7 @@
   bodyPart: Head
   groupWhitelist: [ ADTMakeupOnly ]
   canBeDisplaced: false
+  hidesLayers: [ Eyes ]
   sprites:
   - sprite: ADT/Clothing/Mask/sadmime.rsi
     state: equipped-MASK-reptilian
@@ -288,6 +318,7 @@
   bodyPart: Head
   groupWhitelist: [ ADTMakeupOnly ]
   canBeDisplaced: false
+  hidesLayers: [ Eyes ]
   sprites:
   - sprite: ADT/Clothing/Mask/sadmime.rsi
     state: equipped-MASK-vox
@@ -298,6 +329,7 @@
   bodyPart: Head
   groupWhitelist: [ ADTMakeupOnly ]
   canBeDisplaced: false
+  hidesLayers: [ Eyes ]
   sprites:
   - sprite: ADT/Clothing/Mask/scaredmime.rsi
     state: equipped-MASK
@@ -307,6 +339,7 @@
   bodyPart: Head
   groupWhitelist: [ ADTMakeupOnly ]
   canBeDisplaced: false
+  hidesLayers: [ Eyes ]
   sprites:
   - sprite: ADT/Clothing/Mask/scaredmime.rsi
     state: equipped-MASK-reptilian
@@ -316,6 +349,7 @@
   bodyPart: Head
   groupWhitelist: [ ADTMakeupOnly ]
   canBeDisplaced: false
+  hidesLayers: [ Eyes ]
   sprites:
   - sprite: ADT/Clothing/Mask/scaredmime.rsi
     state: equipped-MASK-vox
@@ -326,6 +360,7 @@
   bodyPart: Head
   groupWhitelist: [ ADTMakeupOnly ]
   canBeDisplaced: false
+  hidesLayers: [ Eyes ]
   sprites:
   - sprite: Clothing/Mask/mime_security.rsi
     state: equipped-MASK
@@ -335,6 +370,7 @@
   bodyPart: Head
   groupWhitelist: [ ADTMakeupOnly ]
   canBeDisplaced: false
+  hidesLayers: [ Eyes ]
   sprites:
   - sprite: Clothing/Mask/mime_security.rsi
     state: equipped-MASK-reptilian
@@ -344,6 +380,7 @@
   bodyPart: Head
   groupWhitelist: [ ADTMakeupOnly ]
   canBeDisplaced: false
+  hidesLayers: [ Eyes ]
   sprites:
   - sprite: Clothing/Mask/mime_security.rsi
     state: equipped-MASK-vox
