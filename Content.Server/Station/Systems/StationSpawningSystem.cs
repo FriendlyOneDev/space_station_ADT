@@ -1,3 +1,4 @@
+using Content.Server.ADT.Makeup; // ADT-Tweak
 using Content.Server.Access.Systems;
 using Content.Server.Humanoid;
 using Content.Server.Mind;
@@ -35,6 +36,7 @@ namespace Content.Server.Station.Systems;
 public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
 {
     [Dependency] private SharedAccessSystem _accessSystem = default!;
+    [Dependency] private ADTMakeupSystem _makeup = default!; // ADT-Tweak
     [Dependency] private ActorSystem _actors = default!;
     [Dependency] private IdCardSystem _cardSystem = default!;
     [Dependency] private IConfigurationManager _configurationManager = default!;
@@ -185,6 +187,13 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
         {
             jobSpecial.AfterEquip(entity);
         }
+
+        // ADT-Tweak-Start
+        foreach (var marking in prototype.Markings)
+        {
+            _makeup.ApplyMarking(entity, marking, prototype.MarkingItems.TryGetValue(marking, out var item) ? item : (EntProtoId?) null);
+        }
+        // ADT-Tweak-End
     }
 
     /// <summary>

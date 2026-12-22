@@ -25,9 +25,8 @@
   - !type:AddLanguageSpecial
     languages:
       SignLanguage: Speak
-  - !type:ADTApplyMarkingSpecial
-    markings: [ ADTMakeupMime ]
   # ADT-Tweak end
+  markings: [ ADTMakeupMime ] # ADT-Tweak
 
 - type: startingGear
   id: MimeGear

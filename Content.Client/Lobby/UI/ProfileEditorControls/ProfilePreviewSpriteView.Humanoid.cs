@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Client.ADT.Makeup; // ADT-Tweak
 using Content.Client.Humanoid;
 using Content.Client.Station;
 using Content.Shared.Body;
@@ -70,6 +71,13 @@ public sealed partial class ProfilePreviewSpriteView
                 var loadout = humanoid.GetLoadoutOrDefault(LoadoutSystem.GetJobPrototype(job.ID), _playerManager.LocalSession, humanoid.Species, EntMan, _prototypeManager);
                 GiveDummyLoadout(loadout);
             }
+
+            // ADT-Tweak-Start
+            foreach (var marking in job.Markings)
+            {
+                EntMan.System<ADTMakeupSystem>().ApplyMarkingVisual(PreviewDummy, marking);
+            }
+            // ADT-Tweak-End
         }
     }
 

@@ -1,5 +1,6 @@
 using System.Linq;
 using System.Numerics;
+using Content.Client.ADT.Makeup; // ADT-Tweak
 using Content.Client.Body;
 using Content.Client.Guidebook;
 using Content.Client.Inventory;
@@ -45,6 +46,7 @@ public sealed partial class LobbyUIController : UIController, IOnStateEntered<Lo
     [Dependency] private IDynamicTypeFactory _factory = default!;
     [Dependency] private IEntityManager _entMan = default!;
     [UISystemDependency] private VisualBodySystem _visualBody = default!;
+    [UISystemDependency] private ADTMakeupSystem _makeup = default!; // ADT-Tweak
     [UISystemDependency] private ClientInventorySystem _inventory = default!;
     [UISystemDependency] private StationSpawningSystem _spawn = default!;
     [UISystemDependency] private readonly GuidebookSystem _guide = default!;
@@ -580,6 +582,13 @@ public sealed partial class LobbyUIController : UIController, IOnStateEntered<Lo
                 var loadout = humanoid.GetLoadoutOrDefault(LoadoutSystem.GetJobPrototype(job.ID), _playerManager.LocalSession, humanoid.Species, EntityManager, _prototypeManager);
                 GiveDummyLoadout(dummyEnt, loadout);
             }
+
+            // ADT-Tweak-Start
+            foreach (var marking in job.Markings)
+            {
+                _makeup.ApplyMarkingVisual(dummyEnt, marking);
+            }
+            // ADT-Tweak-End
         }
 
         return dummyEnt;

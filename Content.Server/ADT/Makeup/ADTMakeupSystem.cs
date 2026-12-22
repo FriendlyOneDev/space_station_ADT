@@ -1,5 +1,4 @@
 using Content.Shared.ADT.Makeup;
-using Content.Shared.Body;
 using Content.Shared.DoAfter;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Humanoid;
@@ -13,26 +12,13 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server.ADT.Makeup;
 
-public sealed class ADTMakeupSystem : EntitySystem
+public sealed class ADTMakeupSystem : SharedADTMakeupSystem
 {
-    /// <summary>
-    /// Суффикс варианта маркинга под вид цели: ADTMakeupClown -> ADTMakeupClownVox.
-    /// </summary>
-    private static readonly Dictionary<string, string> SpeciesVariants = new()
-    {
-        ["Reptilian"] = "Reptilian",
-        ["Vox"] = "Vox",
-        ["Vulpkanin"] = "Vulpkanin",
-        ["VulpkaninSpecies"] = "Vulpkanin",
-    };
-
-    [Dependency] private readonly IPrototypeManager _proto = default!;
     [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
     [Dependency] private readonly SharedHandsSystem _hands = default!;
     [Dependency] private readonly SharedInteractionSystem _interaction = default!;
     [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly SharedUserInterfaceSystem _userInterface = default!;
-    [Dependency] private readonly SharedVisualBodySystem _visualBody = default!;
 
     public override void Initialize()
     {
@@ -107,7 +93,7 @@ public sealed class ADTMakeupSystem : EntitySystem
     {
         var resolved = ResolveVariant(marking, species);
 
-        if (!_proto.TryIndex(resolved, out var proto))
+        if (!Proto.TryIndex(resolved, out var proto))
             return;
 
         if (ent.Comp.Consumable && TryGetOccupant(target, proto.BodyPart, out _))
@@ -138,7 +124,7 @@ public sealed class ADTMakeupSystem : EntitySystem
 
         args.Handled = true;
 
-        if (!_proto.TryIndex<MarkingPrototype>(args.Marking, out var proto))
+        if (!Proto.TryIndex<MarkingPrototype>(args.Marking, out var proto))
             return;
 
         if (TryGetOccupant(target, proto.BodyPart, out var occupant) && occupant != args.Marking)
@@ -170,7 +156,7 @@ public sealed class ADTMakeupSystem : EntitySystem
 
         foreach (var marking in ent.Comp.Applied.Keys)
         {
-            if (!_proto.TryIndex(marking, out var proto) || !IsMarkingPresent(ent.Owner, marking, proto.BodyPart))
+            if (!Proto.TryIndex(marking, out var proto) || !IsMarkingPresent(ent.Owner, marking, proto.BodyPart))
                 continue;
 
             args.Verbs.Add(new InteractionVerb
@@ -264,7 +250,7 @@ public sealed class ADTMakeupSystem : EntitySystem
 
         foreach (var marking in applied.Applied.Keys)
         {
-            if (!_proto.TryIndex(marking, out var proto) || proto.BodyPart != layer)
+            if (!Proto.TryIndex(marking, out var proto) || proto.BodyPart != layer)
                 continue;
 
             if (!IsMarkingPresent(target, marking, layer))
@@ -294,7 +280,7 @@ public sealed class ADTMakeupSystem : EntitySystem
     /// </summary>
     private bool IsMarkingPresent(EntityUid target, ProtoId<MarkingPrototype> marking, HumanoidVisualLayers layer)
     {
-        if (!_visualBody.TryGatherMarkingsData(target, null, out _, out _, out var applied))
+        if (!VisualBody.TryGatherMarkingsData(target, null, out _, out _, out var applied))
             return false;
 
         foreach (var layers in applied.Values)
@@ -307,58 +293,6 @@ public sealed class ADTMakeupSystem : EntitySystem
                 if (entry.MarkingId == marking)
                     return true;
             }
-        }
-
-        return false;
-    }
-
-    /// <summary>
-    /// Подбирает вариант маркинга под вид цели, если такой прототип есть.
-    /// </summary>
-    private ProtoId<MarkingPrototype> ResolveVariant(ProtoId<MarkingPrototype> marking, ProtoId<SpeciesPrototype> species)
-    {
-        if (!SpeciesVariants.TryGetValue(species, out var suffix))
-            return marking;
-
-        var variant = marking + suffix;
-
-        return _proto.HasIndex<MarkingPrototype>(variant) ? variant : marking;
-    }
-
-    /// <summary>
-    /// Добавляет или снимает маркинг на слое, который выдаёт орган цели.
-    /// </summary>
-    private bool SetMarking(EntityUid uid, ProtoId<MarkingPrototype> markingId, bool add)
-    {
-        if (!_proto.TryIndex(markingId, out var proto))
-            return false;
-
-        if (!_visualBody.TryGatherMarkingsData(uid, null, out _, out var data, out var applied))
-            return false;
-
-        foreach (var (category, markingData) in data)
-        {
-            if (!markingData.Layers.Contains(proto.BodyPart) || !applied.TryGetValue(category, out var layers))
-                continue;
-
-            if (!layers.TryGetValue(proto.BodyPart, out var list))
-            {
-                if (!add)
-                    return false;
-
-                list = new List<Marking>();
-                layers[proto.BodyPart] = list;
-            }
-
-            var removed = list.RemoveAll(marking => marking.MarkingId == markingId) > 0;
-
-            if (add)
-                list.Add(proto.AsMarking());
-            else if (!removed)
-                return false;
-
-            _visualBody.ApplyMarkings(uid, applied);
-            return true;
         }
 
         return false;

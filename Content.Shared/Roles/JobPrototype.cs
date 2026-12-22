@@ -1,6 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using Content.Shared.Access;
 using Content.Shared.Guidebook;
+using Content.Shared.Humanoid.Markings; // ADT-Tweak
 using Content.Shared.Players.PlayTimeTracking;
 using Content.Shared.StatusIcon;
 using Robust.Shared.Prototypes;
@@ -112,6 +113,21 @@ public sealed partial class JobPrototype : IPrototype
 
     [DataField(serverOnly: true)]
     public JobSpecial[] Special { get; private set; } = Array.Empty<JobSpecial>();
+
+    // ADT-Tweak-Start
+    /// <summary>
+    /// Маркинги, которые наносятся при споне на должность: грим, парик.
+    /// Поле видно и клиенту: по нему манекен в лобби показывает, как персонаж будет выглядеть.
+    /// </summary>
+    [DataField]
+    public List<ProtoId<MarkingPrototype>> Markings = new();
+
+    /// <summary>
+    /// Предмет, который вернётся, когда маркинг снимут.
+    /// </summary>
+    [DataField]
+    public Dictionary<ProtoId<MarkingPrototype>, EntProtoId> MarkingItems = new();
+    // ADT-Tweak-End
 
     [DataField]
     public IReadOnlyCollection<ProtoId<AccessLevelPrototype>> Access = Array.Empty<ProtoId<AccessLevelPrototype>>();

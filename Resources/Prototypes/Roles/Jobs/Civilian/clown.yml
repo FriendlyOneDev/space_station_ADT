@@ -24,10 +24,9 @@
   - !type:AddImplantSpecial
     implants: [ SadTromboneImplant ]
   # ADT-Tweak-Start
-  - !type:ADTApplyMarkingSpecial
-    markings: [ ADTMakeupClown, ADTWigClown ]
-    items:
-      ADTWigClown: ADTClownWigClown
+  markings: [ ADTMakeupClown, ADTWigClown ]
+  markingItems:
+    ADTWigClown: ADTClownWigClown
   # ADT-Tweak-End
 
 - type: startingGear
