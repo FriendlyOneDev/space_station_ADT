@@ -65,7 +65,7 @@
         - id: Retractor
         - id: Cautery
         - id: Drill
-        - id: Saw # ADT-Tweak
+        - id: SawElectric # ADT-Tweak
         - id: Hemostat
         - id: ClothingMaskSterile
         # ADT-Tweak start
