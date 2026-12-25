@@ -248,16 +248,6 @@
     Gold: 100
 
 - type: latheRecipe
-  id: SawAdvanced
-  result: SawAdvanced
-  completetime: 4
-  materials:
-    Steel: 600
-    Plastic: 300
-    Silver: 200
-    Gold: 100
-
-- type: latheRecipe
   parent: [ BaseGoldCircuitboardRecipe, BaseMedicalMachineRecipeCategory ]
   id: ADTOperatingTableMachineCircuitboard
   result: ADTOperatingTableMachineCircuitboard

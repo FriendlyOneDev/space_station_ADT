@@ -285,7 +285,6 @@
   - ADTLaserScalpel
   - ADTMechanicalPinches
   - ADTSearingTool
-  - SawAdvanced
   requiredTech:
   - ADTAdvancedSurgery
   position: 0,-1
