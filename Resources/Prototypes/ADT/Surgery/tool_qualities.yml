@@ -285,3 +285,10 @@
       tags: [ Retractor ]
     speed: 1.33
     success: 0.9
+
+- type: surgeryToolQuality
+  id: BloodFiltering
+  name: surgery-quality-blood-filtering
+  entries:
+  - whitelist:
+      tags: [ BloodFilter ]

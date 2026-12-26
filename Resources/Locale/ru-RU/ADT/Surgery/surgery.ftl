@@ -425,3 +425,8 @@ adt-optable-internals-cant = Не получается подключить па
 adt-optable-internals-connected = Маска надета, газ из баллона под столом подаётся.
 adt-optable-internals-disconnected = Газ отключен.
 adt-organ-mute-emote = Без языка не получается издать ни звука.
+
+surgery-quality-blood-filtering = Фильтрация крови
+surgery-edge-filter-blood-label = Очистить кровь от реагентов
+surgery-step-filter-blood = Отфильтровать кровь
+surgery-effect-blood-filtered = Вы чувствуете, как кровь очищается, и голова проясняется.
