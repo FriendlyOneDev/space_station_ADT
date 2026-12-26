@@ -64,6 +64,7 @@ public sealed partial class SurgerySystem : SharedSurgerySystem
         SubscribeLocalEvent<BodyComponent, InteractUsingEvent>(OnBodyInteractUsing, before: beforeInteract);
 
         InitializeCancel();
+        InitializeOpenWound();
     }
 
     private void OnAfterInteract(EntityUid uid, SurgeryToolComponent component, AfterInteractEvent args)
