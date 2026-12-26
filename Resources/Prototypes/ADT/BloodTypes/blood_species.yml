@@ -9,48 +9,56 @@
   name: adt-blood-species-reptilian
   reagent: Blood
   synthetic: ADTSyntheticBloodOxygen
+  hominizine: ADTHominizineReptilian
 
 - type: adtBloodSpecies
   id: Tajaran
   name: adt-blood-species-tajaran
   reagent: Blood
   synthetic: ADTSyntheticBloodOxygen
+  hominizine: ADTHominizineTajaran
 
 - type: adtBloodSpecies
   id: Ursus
   name: adt-blood-species-ursus
   reagent: Blood
   synthetic: ADTSyntheticBloodOxygen
+  hominizine: ADTHominizineUrsus
 
 - type: adtBloodSpecies
   id: Demon
   name: adt-blood-species-demon
   reagent: Blood
   synthetic: ADTSyntheticBloodOxygen
+  hominizine: ADTHominizineDemon
 
 - type: adtBloodSpecies
   id: Celecern
   name: adt-blood-species-celecern
   reagent: Blood
   synthetic: ADTSyntheticBloodOxygen
+  hominizine: ADTHominizineCelecern
 
 - type: adtBloodSpecies
   id: Vulpkanin
   name: adt-blood-species-vulpkanin
   reagent: SulfurBlood
   synthetic: ADTSyntheticBloodOxygen
+  hominizine: ADTHominizineVulpkanin
 
 - type: adtBloodSpecies
   id: Moth
   name: adt-blood-species-moth
   reagent: InsectBlood
   synthetic: ADTSyntheticBloodOxygen
+  hominizine: ADTHominizineMoth
 
 - type: adtBloodSpecies
   id: Arachnid
   name: adt-blood-species-arachnid
   reagent: CopperBlood
   synthetic: ADTSyntheticBloodOxygen
+  hominizine: ADTHominizineArachnid
 
 - type: adtBloodSpecies
   id: Diona
@@ -63,21 +71,26 @@
   name: adt-blood-species-vox
   reagent: AmmoniaBlood
   synthetic: ADTSyntheticBloodNitrogen
+  hominizine: ADTHominizineVox
 
 - type: adtBloodSpecies
   id: Kobolt
   name: adt-blood-species-kobolt
   reagent: ADTCorelanderBlood
   synthetic: ADTSyntheticBloodOxygen
+  hominizine: ADTHominizineKobolt
 
 - type: adtBloodSpecies
   id: Shadekin
   name: adt-blood-species-shadekin
   reagent: ShadekinBlood
   synthetic: ADTSyntheticBloodOxygen
+  hominizine: ADTHominizineShadekin
 
 - type: adtBloodSpecies
   id: Resomi
   name: adt-blood-species-resomi
   reagent: ResomiBlood
   synthetic: ADTSyntheticBloodOxygen
+
+  hominizine: ADTHominizineResomi

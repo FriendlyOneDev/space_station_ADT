@@ -26,3 +26,351 @@
         damage:
           types:
             Cellular: 0.5
+
+- type: reagent
+  id: ADTHominizineReptilian
+  name: reagent-name-adt-hominizine-reptilian
+  desc: reagent-desc-adt-hominizine-reptilian
+  group: Toxins
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: medicine
+  color: "#a65245"
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.25
+      effects:
+      - !type:Polymorph
+        prototype: ADTHominizedMonkeyReptilian
+        conditions:
+        - !type:TagCondition
+          tag: ADTHominizable
+        - !type:ReagentCondition
+          reagent: ADTHominizineReptilian
+          min: 15
+      - !type:HealthChange
+        conditions:
+        - !type:TagCondition
+          tag: ADTHominizable
+          inverted: true
+        damage:
+          types:
+            Cellular: 0.5
+
+- type: reagent
+  id: ADTHominizineTajaran
+  name: reagent-name-adt-hominizine-tajaran
+  desc: reagent-desc-adt-hominizine-tajaran
+  group: Toxins
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: medicine
+  color: "#a65245"
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.25
+      effects:
+      - !type:Polymorph
+        prototype: ADTHominizedMonkeyTajaran
+        conditions:
+        - !type:TagCondition
+          tag: ADTHominizable
+        - !type:ReagentCondition
+          reagent: ADTHominizineTajaran
+          min: 15
+      - !type:HealthChange
+        conditions:
+        - !type:TagCondition
+          tag: ADTHominizable
+          inverted: true
+        damage:
+          types:
+            Cellular: 0.5
+
+- type: reagent
+  id: ADTHominizineUrsus
+  name: reagent-name-adt-hominizine-ursus
+  desc: reagent-desc-adt-hominizine-ursus
+  group: Toxins
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: medicine
+  color: "#a65245"
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.25
+      effects:
+      - !type:Polymorph
+        prototype: ADTHominizedMonkeyUrsus
+        conditions:
+        - !type:TagCondition
+          tag: ADTHominizable
+        - !type:ReagentCondition
+          reagent: ADTHominizineUrsus
+          min: 15
+      - !type:HealthChange
+        conditions:
+        - !type:TagCondition
+          tag: ADTHominizable
+          inverted: true
+        damage:
+          types:
+            Cellular: 0.5
+
+- type: reagent
+  id: ADTHominizineDemon
+  name: reagent-name-adt-hominizine-demon
+  desc: reagent-desc-adt-hominizine-demon
+  group: Toxins
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: medicine
+  color: "#a65245"
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.25
+      effects:
+      - !type:Polymorph
+        prototype: ADTHominizedMonkeyDemon
+        conditions:
+        - !type:TagCondition
+          tag: ADTHominizable
+        - !type:ReagentCondition
+          reagent: ADTHominizineDemon
+          min: 15
+      - !type:HealthChange
+        conditions:
+        - !type:TagCondition
+          tag: ADTHominizable
+          inverted: true
+        damage:
+          types:
+            Cellular: 0.5
+
+- type: reagent
+  id: ADTHominizineCelecern
+  name: reagent-name-adt-hominizine-celecern
+  desc: reagent-desc-adt-hominizine-celecern
+  group: Toxins
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: medicine
+  color: "#a65245"
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.25
+      effects:
+      - !type:Polymorph
+        prototype: ADTHominizedMonkeyCelecern
+        conditions:
+        - !type:TagCondition
+          tag: ADTHominizable
+        - !type:ReagentCondition
+          reagent: ADTHominizineCelecern
+          min: 15
+      - !type:HealthChange
+        conditions:
+        - !type:TagCondition
+          tag: ADTHominizable
+          inverted: true
+        damage:
+          types:
+            Cellular: 0.5
+
+- type: reagent
+  id: ADTHominizineVulpkanin
+  name: reagent-name-adt-hominizine-vulpkanin
+  desc: reagent-desc-adt-hominizine-vulpkanin
+  group: Toxins
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: medicine
+  color: "#d2a855"
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.25
+      effects:
+      - !type:Polymorph
+        prototype: ADTHominizedMonkeyVulpkanin
+        conditions:
+        - !type:TagCondition
+          tag: ADTHominizable
+        - !type:ReagentCondition
+          reagent: ADTHominizineVulpkanin
+          min: 15
+      - !type:HealthChange
+        conditions:
+        - !type:TagCondition
+          tag: ADTHominizable
+          inverted: true
+        damage:
+          types:
+            Cellular: 0.5
+
+- type: reagent
+  id: ADTHominizineMoth
+  name: reagent-name-adt-hominizine-moth
+  desc: reagent-desc-adt-hominizine-moth
+  group: Toxins
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: medicine
+  color: "#ac976e"
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.25
+      effects:
+      - !type:Polymorph
+        prototype: ADTHominizedMonkeyMoth
+        conditions:
+        - !type:TagCondition
+          tag: ADTHominizable
+        - !type:ReagentCondition
+          reagent: ADTHominizineMoth
+          min: 15
+      - !type:HealthChange
+        conditions:
+        - !type:TagCondition
+          tag: ADTHominizable
+          inverted: true
+        damage:
+          types:
+            Cellular: 0.5
+
+- type: reagent
+  id: ADTHominizineArachnid
+  name: reagent-name-adt-hominizine-arachnid
+  desc: reagent-desc-adt-hominizine-arachnid
+  group: Toxins
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: medicine
+  color: "#776586"
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.25
+      effects:
+      - !type:Polymorph
+        prototype: ADTHominizedMonkeyArachnid
+        conditions:
+        - !type:TagCondition
+          tag: ADTHominizable
+        - !type:ReagentCondition
+          reagent: ADTHominizineArachnid
+          min: 15
+      - !type:HealthChange
+        conditions:
+        - !type:TagCondition
+          tag: ADTHominizable
+          inverted: true
+        damage:
+          types:
+            Cellular: 0.5
+
+- type: reagent
+  id: ADTHominizineVox
+  name: reagent-name-adt-hominizine-vox
+  desc: reagent-desc-adt-hominizine-vox
+  group: Toxins
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: medicine
+  color: "#a998be"
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.25
+      effects:
+      - !type:Polymorph
+        prototype: ADTHominizedMonkeyVox
+        conditions:
+        - !type:TagCondition
+          tag: ADTHominizable
+        - !type:ReagentCondition
+          reagent: ADTHominizineVox
+          min: 15
+      - !type:HealthChange
+        conditions:
+        - !type:TagCondition
+          tag: ADTHominizable
+          inverted: true
+        damage:
+          types:
+            Cellular: 0.5
+
+- type: reagent
+  id: ADTHominizineKobolt
+  name: reagent-name-adt-hominizine-kobolt
+  desc: reagent-desc-adt-hominizine-kobolt
+  group: Toxins
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: medicine
+  color: "#ac5f45"
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.25
+      effects:
+      - !type:Polymorph
+        prototype: ADTHominizedMonkeyKobolt
+        conditions:
+        - !type:TagCondition
+          tag: ADTHominizable
+        - !type:ReagentCondition
+          reagent: ADTHominizineKobolt
+          min: 15
+      - !type:HealthChange
+        conditions:
+        - !type:TagCondition
+          tag: ADTHominizable
+          inverted: true
+        damage:
+          types:
+            Cellular: 0.5
+
+- type: reagent
+  id: ADTHominizineShadekin
+  name: reagent-name-adt-hominizine-shadekin
+  desc: reagent-desc-adt-hominizine-shadekin
+  group: Toxins
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: medicine
+  color: "#835a57"
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.25
+      effects:
+      - !type:Polymorph
+        prototype: ADTHominizedMonkeyShadekin
+        conditions:
+        - !type:TagCondition
+          tag: ADTHominizable
+        - !type:ReagentCondition
+          reagent: ADTHominizineShadekin
+          min: 15
+      - !type:HealthChange
+        conditions:
+        - !type:TagCondition
+          tag: ADTHominizable
+          inverted: true
+        damage:
+          types:
+            Cellular: 0.5
+
+- type: reagent
+  id: ADTHominizineResomi
+  name: reagent-name-adt-hominizine-resomi
+  desc: reagent-desc-adt-hominizine-resomi
+  group: Toxins
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: medicine
+  color: "#cc76a6"
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.25
+      effects:
+      - !type:Polymorph
+        prototype: ADTHominizedMonkeyResomi
+        conditions:
+        - !type:TagCondition
+          tag: ADTHominizable
+        - !type:ReagentCondition
+          reagent: ADTHominizineResomi
+          min: 15
+      - !type:HealthChange
+        conditions:
+        - !type:TagCondition
+          tag: ADTHominizable
+          inverted: true
+        damage:
+          types:
+            Cellular: 0.5
