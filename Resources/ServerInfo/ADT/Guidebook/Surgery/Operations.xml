@@ -24,8 +24,6 @@
 <GuideSurgeryNode Graph="SurgeryChestOrgans" Node="ChestOpen" Skip="UnretractRibcage,Cauterize"/>
 <GuideSurgeryNode Graph="SurgeryChestOrgans" Node="ChestCavityOpen"/>
 
-Фильтр крови выводит из крови все реагенты, включая лидокаин, поэтому пациент может проснуться прямо на столе. Если операция ещё не закончена, введите анестетик заново.
-
 ### Завершение операции
 
 <Box>
@@ -87,8 +85,6 @@
 
 <GuideSurgeryNode Graph="SurgeryHeadOrgans" Node="SkullOpen" Skip="UnretractSkull,Cauterize"/>
 <GuideSurgeryNode Graph="SurgeryHeadOrgans" Node="SkullCavityOpen"/>
-
-Око бога ставится рядом с глазами и не заменяет их.
 
 ### Доступ к глотке
 
