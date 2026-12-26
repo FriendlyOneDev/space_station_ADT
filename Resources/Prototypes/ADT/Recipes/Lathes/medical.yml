@@ -182,10 +182,9 @@
     Copper: 500
 
 - type: latheRecipe
+  parent: BaseSurgicalRecipe
   id: ADTBoneSetter
   result: ADTBoneSetter
-  categories:
-  - Tools
   completetime: 2
   materials:
     Steel: 200
@@ -200,20 +199,18 @@
     Steel: 50
 
 - type: latheRecipe
+  parent: BaseSurgicalRecipe
   id: ADTBoneGel
   result: ADTBoneGel
-  categories:
-  - Tools
   completetime: 2
   materials:
     Plastic: 150
     Glass: 50
 
 - type: latheRecipe
+  parent: BaseSurgicalRecipe
   id: ADTBloodFilter
   result: ADTBloodFilter
-  categories:
-  - Tools
   completetime: 2
   materials:
     Steel: 200
@@ -221,10 +218,9 @@
     Plastic: 100
 
 - type: latheRecipe
+  parent: BaseSurgicalRecipe
   id: ADTSurgicalDrapes
   result: ADTSurgicalDrapes
-  categories:
-  - Tools
   completetime: 1
   materials:
     Plastic: 100
@@ -249,10 +245,9 @@
   result: ADTSurgeryConsoleComputerCircuitboard
 
 - type: latheRecipe
+  parent: BaseSurgicalRecipe
   id: SawElectric
   result: SawElectric
-  categories:
-  - Tools
   completetime: 3
   materials:
     Steel: 400
