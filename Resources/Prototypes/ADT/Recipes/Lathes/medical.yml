@@ -184,6 +184,8 @@
 - type: latheRecipe
   id: ADTBoneSetter
   result: ADTBoneSetter
+  categories:
+  - Tools
   completetime: 2
   materials:
     Steel: 200
@@ -200,6 +202,8 @@
 - type: latheRecipe
   id: ADTBoneGel
   result: ADTBoneGel
+  categories:
+  - Tools
   completetime: 2
   materials:
     Plastic: 150
@@ -208,6 +212,8 @@
 - type: latheRecipe
   id: ADTBloodFilter
   result: ADTBloodFilter
+  categories:
+  - Tools
   completetime: 2
   materials:
     Steel: 200
@@ -217,6 +223,8 @@
 - type: latheRecipe
   id: ADTSurgicalDrapes
   result: ADTSurgicalDrapes
+  categories:
+  - Tools
   completetime: 1
   materials:
     Plastic: 100
@@ -243,6 +251,8 @@
 - type: latheRecipe
   id: SawElectric
   result: SawElectric
+  categories:
+  - Tools
   completetime: 3
   materials:
     Steel: 400
