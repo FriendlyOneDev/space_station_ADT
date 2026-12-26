@@ -1,14 +1,2 @@
 ent-MobArtificialHuman = Искусственный человек
     .desc = Человек, выведенный искусственно. NanoTrasen не наделяет их правами и использует в качестве донеров.
-ent-MobArtificialReptilian = Искусственный унатх
-ent-MobArtificialTajaran = Искусственный таяр
-ent-MobArtificialUrsus = Искусственный урс
-ent-MobArtificialDemon = Искусственный аркана
-ent-MobArtificialCelecern = Искусственный селецерн
-ent-MobArtificialVulpkanin = Искусственный вульпканин
-ent-MobArtificialMoth = Искусственный ниан
-ent-MobArtificialArachnid = Искусственный арахнид
-ent-MobArtificialVox = Искусственный вокс
-ent-MobArtificialKobolt = Искусственный кобольд
-ent-MobArtificialShadekin = Искусственный сумеречник
-ent-MobArtificialResomi = Искусственный резоми

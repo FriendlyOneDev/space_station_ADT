@@ -17,7 +17,4 @@ public sealed partial class ADTBloodSpeciesPrototype : IPrototype
 
     [DataField(required: true)]
     public ProtoId<ReagentPrototype> Synthetic;
-
-    [DataField]
-    public ProtoId<ReagentPrototype>? Hominizine;
 }

@@ -12,4 +12,3 @@ entity-effect-guidebook-emp-reaction = Мощный ЭМИ-импульс вок
 entity-effect-guidebook-random-teleport-nearby = Телепортирует всех рядом в случайное место
 entity-effect-guidebook-explosion-reaction = Взрыв через несколько секунд
 entity-effect-guidebook-knockdown-nearby = Сбивает с ног всех вокруг
-entity-effect-guidebook-adt-species-hominizine = Превращает гоминизин в видовой гоминизин по группе крови
