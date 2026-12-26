@@ -6,6 +6,7 @@ using Content.Shared.ADT.Surgery;
 using Content.Shared.ADT.Surgery.Components;
 using Content.Shared.ADT.Surgery.Events;
 using Content.Shared.Body;
+using Content.Shared.Body.Events;
 using Content.Shared.Chat;
 using Content.Shared.Damage.Systems;
 using Content.Shared.DoAfter;
@@ -41,7 +42,6 @@ public sealed partial class SurgerySystem : SharedSurgerySystem
     [Dependency] private ChatSystem _chat = default!;
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private StatusEffectsSystem _status = default!;
-    [Dependency] private BloodstreamSystem _bloodstream = default!;
     [Dependency] private IGameTiming _gameTiming = default!;
     [Dependency] private DetachableOrganSystem _detachableOrgan = default!;
     [Dependency] private MobStateSystem _mobState = default!;
@@ -59,6 +59,7 @@ public sealed partial class SurgerySystem : SharedSurgerySystem
         SubscribeLocalEvent<BodyComponent, SurgerySelectGraphMessage>(OnSelectGraph);
         SubscribeLocalEvent<OperatedComponent, SurgerySelectEdgeMessage>(OnSelectEdge);
         SubscribeLocalEvent<OperatedComponent, SurgeryStepDoAfterEvent>(OnStepDoAfter);
+        SubscribeLocalEvent<OperatedComponent, BleedModifierEvent>(OnBleedModifier);
         var beforeInteract = new[] { typeof(WiresSystem), typeof(EncryptionKeySystem), typeof(RepairableSystem) };
         SubscribeLocalEvent<OperatedComponent, InteractUsingEvent>(OnInteractUsing, before: beforeInteract);
         SubscribeLocalEvent<BodyComponent, InteractUsingEvent>(OnBodyInteractUsing, before: beforeInteract);
