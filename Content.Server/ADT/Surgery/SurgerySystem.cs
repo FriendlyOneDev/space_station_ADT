@@ -6,7 +6,6 @@ using Content.Shared.ADT.Surgery;
 using Content.Shared.ADT.Surgery.Components;
 using Content.Shared.ADT.Surgery.Events;
 using Content.Shared.Body;
-using Content.Shared.Body.Events;
 using Content.Shared.Chat;
 using Content.Shared.Damage.Systems;
 using Content.Shared.DoAfter;
@@ -50,6 +49,7 @@ public sealed partial class SurgerySystem : SharedSurgerySystem
     [Dependency] private ItemToggleSystem _toggle = default!;
     [Dependency] private SharedItemSystem _item = default!;
     [Dependency] private RoboticPartSystem _roboticPart = default!;
+    [Dependency] private BloodstreamSystem _bloodstream = default!;
 
     public override void Initialize()
     {
@@ -59,7 +59,6 @@ public sealed partial class SurgerySystem : SharedSurgerySystem
         SubscribeLocalEvent<BodyComponent, SurgerySelectGraphMessage>(OnSelectGraph);
         SubscribeLocalEvent<OperatedComponent, SurgerySelectEdgeMessage>(OnSelectEdge);
         SubscribeLocalEvent<OperatedComponent, SurgeryStepDoAfterEvent>(OnStepDoAfter);
-        SubscribeLocalEvent<OperatedComponent, BleedModifierEvent>(OnBleedModifier);
         var beforeInteract = new[] { typeof(WiresSystem), typeof(EncryptionKeySystem), typeof(RepairableSystem) };
         SubscribeLocalEvent<OperatedComponent, InteractUsingEvent>(OnInteractUsing, before: beforeInteract);
         SubscribeLocalEvent<BodyComponent, InteractUsingEvent>(OnBodyInteractUsing, before: beforeInteract);

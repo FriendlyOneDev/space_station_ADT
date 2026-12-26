@@ -1,12 +1,14 @@
 using Content.Shared.ADT.Body.OrganHealth;
 using Content.Shared.ADT.Surgery.Components;
-using Content.Shared.Body.Events;
+using Content.Shared.Body.Components;
+using Content.Shared.Movement.Components;
 
 namespace Content.Server.ADT.Surgery;
 
 public sealed partial class SurgerySystem
 {
     private static readonly TimeSpan OpenWoundCheckInterval = TimeSpan.FromSeconds(1);
+    private const float OpenWoundMoveBleed = 1f;
 
     private TimeSpan _nextOpenWoundCheck;
 
@@ -23,14 +25,24 @@ public sealed partial class SurgerySystem
         while (query.MoveNext(out var uid, out var comp))
         {
             if (comp.GraphId == null && !IsBusy(comp))
+            {
                 RemCompDeferred<OperatedComponent>(uid);
+                continue;
+            }
+
+            BleedOnMove(uid, comp);
         }
     }
 
-    private void OnBleedModifier(Entity<OperatedComponent> ent, ref BleedModifierEvent args)
+    private void BleedOnMove(EntityUid uid, OperatedComponent comp)
     {
-        if (IsWoundOpen(ent.Comp))
-            args.BleedReductionAmount = 0f;
+        if (!TryComp<InputMoverComponent>(uid, out var mover)
+            || !mover.HasDirectionalMovement
+            || !IsWoundOpen(comp)
+            || !TryComp<BloodstreamComponent>(uid, out var bloodstream))
+            return;
+
+        _bloodstream.TryModifyBleedAmount((uid, bloodstream), OpenWoundMoveBleed);
     }
 
     private bool IsWoundOpen(OperatedComponent comp)
