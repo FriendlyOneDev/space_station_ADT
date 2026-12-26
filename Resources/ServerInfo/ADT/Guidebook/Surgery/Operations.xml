@@ -22,6 +22,7 @@
 Когда грудная клетка вскрыта, хирург может сделать следующее:
 
 <GuideSurgeryNode Graph="SurgeryChestOrgans" Node="ChestOpen" Skip="UnretractRibcage,Cauterize"/>
+<GuideSurgeryNode Graph="SurgeryChestOrgans" Node="ChestCavityOpen"/>
 
 Фильтр крови выводит из крови все реагенты, включая лидокаин, поэтому пациент может проснуться прямо на столе. Если операция ещё не закончена, введите анестетик заново.
 
@@ -51,6 +52,7 @@
 Когда брюшная полость вскрыта, хирург может сделать следующее:
 
 <GuideSurgeryNode Graph="SurgeryAbdomenOrgans" Node="AbdomenOpen" Skip="UnretractMuscle,Cauterize"/>
+<GuideSurgeryNode Graph="SurgeryAbdomenOrgans" Node="AbdomenCavityOpen"/>
 
 ### Завершение операции
 
@@ -84,6 +86,7 @@
 Когда череп вскрыт, хирург может сделать следующее:
 
 <GuideSurgeryNode Graph="SurgeryHeadOrgans" Node="SkullOpen" Skip="UnretractSkull,Cauterize"/>
+<GuideSurgeryNode Graph="SurgeryHeadOrgans" Node="SkullCavityOpen"/>
 
 Око бога ставится рядом с глазами и не заменяет их.
 

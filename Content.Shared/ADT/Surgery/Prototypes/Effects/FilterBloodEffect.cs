@@ -14,28 +14,31 @@ public sealed partial class FilterBloodEffect : SurgeryStepEffect
 
     public override void Apply(EntityUid patient, EntityUid? surgeon, EntityUid? usedItem, IEntityManager entityManager)
     {
-        if (!entityManager.TryGetComponent<BloodstreamComponent>(patient, out var bloodstream)
-            || bloodstream.BloodSolution is not { } bloodSolution)
+        if (!entityManager.TryGetComponent<BloodstreamComponent>(patient, out var bloodstream))
             return;
 
         var solutionContainer = entityManager.System<SharedSolutionContainerSystem>();
-        var blood = bloodstream.BloodReferenceSolution.Contents.Select(x => x.Reagent.Prototype).ToHashSet();
         var filtered = false;
 
-        foreach (var content in bloodSolution.Comp.Solution.Contents.ToArray())
+        if (solutionContainer.ResolveSolution(patient, bloodstream.BloodSolutionName, ref bloodstream.BloodSolution, out var blood))
         {
-            if (blood.Contains(content.Reagent.Prototype))
-                continue;
+            var keep = bloodstream.BloodReferenceSolution.Contents.Select(x => x.Reagent.Prototype).ToHashSet();
 
-            solutionContainer.RemoveReagent(bloodSolution, content.Reagent, content.Quantity);
-            filtered = true;
+            foreach (var content in blood.Contents.ToArray())
+            {
+                if (keep.Contains(content.Reagent.Prototype))
+                    continue;
+
+                solutionContainer.RemoveReagent(bloodstream.BloodSolution.Value, content.Reagent, content.Quantity);
+                filtered = true;
+            }
         }
 
-        if (bloodstream.MetabolitesSolution is { } metabolites)
+        if (solutionContainer.ResolveSolution(patient, bloodstream.MetabolitesSolutionName, ref bloodstream.MetabolitesSolution, out var metabolites))
         {
-            foreach (var content in metabolites.Comp.Solution.Contents.ToArray())
+            foreach (var content in metabolites.Contents.ToArray())
             {
-                solutionContainer.RemoveReagent(metabolites, content.Reagent, content.Quantity);
+                solutionContainer.RemoveReagent(bloodstream.MetabolitesSolution.Value, content.Reagent, content.Quantity);
                 filtered = true;
             }
         }

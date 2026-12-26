@@ -2,6 +2,7 @@ using Content.Shared.ADT.Body.OrganHealth;
 using Content.Shared.ADT.Surgery.Components;
 using Content.Shared.Body.Components;
 using Content.Shared.Movement.Components;
+using Robust.Shared.Physics.Components;
 
 namespace Content.Server.ADT.Surgery;
 
@@ -9,6 +10,7 @@ public sealed partial class SurgerySystem
 {
     private static readonly TimeSpan OpenWoundCheckInterval = TimeSpan.FromSeconds(1);
     private const float OpenWoundMoveBleed = 1f;
+    private const float OpenWoundMoveThreshold = 0.01f;
 
     private TimeSpan _nextOpenWoundCheck;
 
@@ -38,6 +40,8 @@ public sealed partial class SurgerySystem
     {
         if (!TryComp<InputMoverComponent>(uid, out var mover)
             || !mover.HasDirectionalMovement
+            || !TryComp<PhysicsComponent>(uid, out var physics)
+            || physics.LinearVelocity.LengthSquared() < OpenWoundMoveThreshold
             || !IsWoundOpen(comp)
             || !TryComp<BloodstreamComponent>(uid, out var bloodstream))
             return;
